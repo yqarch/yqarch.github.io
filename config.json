@@ -25,6 +25,7 @@
   },
   "socials": [
     {
+      "id": "soc-mx6is0at-vd07",
       "platform": "instagram",
       "label": "Instagram",
       "handle": "@yq_arch",
@@ -32,6 +33,7 @@
       "visible": true
     },
     {
+      "id": "soc-mx6is0at-pnoy",
       "platform": "behance",
       "label": "Behance",
       "handle": "yusefqz",
@@ -39,6 +41,7 @@
       "visible": true
     },
     {
+      "id": "soc-mx6is0at-05w0",
       "platform": "linkedin",
       "label": "LinkedIn",
       "handle": "Yousef J. Qarqaz",
@@ -46,6 +49,7 @@
       "visible": true
     },
     {
+      "id": "soc-mx6is0at-7v7w",
       "platform": "whatsapp",
       "label": "WhatsApp",
       "handle": "",
@@ -53,6 +57,7 @@
       "visible": true
     },
     {
+      "id": "soc-mx6is0at-0drp",
       "platform": "facebook",
       "label": "Facebook",
       "handle": "Yousef Qarqaz",
@@ -63,39 +68,12 @@
   "promptsSection": {
     "title": "Prompt",
     "titleEn": "Prompt",
-    "subtitle": "برومبتات الإنستغرام — اضغط لتحميل ملف \u200e.md أو نسخه مباشرة",
+    "subtitle": "برومبتات الإنستغرام — اضغط لتحميل ملف ‎.md أو نسخه مباشرة",
     "subtitleEn": "Instagram architectural prompts — download the .md file or copy directly",
     "initialVisibleCount": 4,
     "autoNumber": true
   },
-  "prompts": [
-    {
-      "id": "prm-2",
-      "title": "فيلا حجرية معاصرة بإضاءة الغسق",
-      "titleEn": "Contemporary Limestone Villa at Twilight",
-      "description": "برومبت إظهار خارجي لفيلا حجر طبيعي وخرسانة داكنة مع مسبح عاكس وإضاءة دافئة.",
-      "descriptionEn": "Exterior ArchViz prompt for a limestone and dark concrete villa with reflection pool and warm twilight lighting.",
-      "tag": "Exterior · AI Arch",
-      "image": "./assets/prompt-villa.jpg",
-      "mdFileName": "limestone-villa-twilight.md",
-      "mdUrl": "./prompts/limestone-villa-twilight.md",
-      "featured": true,
-      "visible": true
-    },
-    {
-      "id": "prm-1",
-      "title": "صالة معيشة مينيمالست بالترافرتين والخشب الداكن",
-      "titleEn": "Minimalist Travertine & Dark Oak Living Room",
-      "description": "برومبت تصميم داخلي يوازن بين حجر الترافرتين الدافئ والخشب الفحمي وإضاءة النهار الطبيعية.",
-      "descriptionEn": "Interior visualization prompt balancing honed travertine stone, smoked charcoal oak, and crisp daylight shadows.",
-      "tag": "Interior · AI Arch",
-      "image": "./assets/work-interior.jpg",
-      "mdFileName": "travertine-living-interior.md",
-      "mdUrl": "./prompts/travertine-living-interior.md",
-      "featured": false,
-      "visible": true
-    }
-  ],
+  "prompts": [],
   "worksSection": {
     "title": "أعمالي",
     "titleEn": "Selected Works",
@@ -110,6 +88,7 @@
   "works": [
     {
       "id": "wrk-2",
+      "number": "02",
       "title": "فيلا حجرية معاصرة — الواجهات والفناء والداخل",
       "titleEn": "Contemporary Limestone Residence — Full Series",
       "category": "عمارة سكنية",
@@ -124,10 +103,12 @@
         "./assets/work-interior.jpg"
       ],
       "url": "https://www.behance.net/yusefqz",
+      "featured": false,
       "visible": true
     },
     {
       "id": "wrk-1",
+      "number": "01",
       "title": "دراسة تصميم داخلي — فراغ الترافرتين والدرج المعدني",
       "titleEn": "Interior Study — Travertine & Blackened Steel Stair",
       "category": "تصميم داخلي",
@@ -141,6 +122,7 @@
         "./assets/work-courtyard.jpg"
       ],
       "url": "https://www.behance.net/yusefqz",
+      "featured": false,
       "visible": true
     }
   ]
