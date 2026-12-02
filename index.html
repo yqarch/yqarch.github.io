@@ -143,6 +143,133 @@
       </div>
     </div>
 
+    <!-- Secret 5-Tap Password Gate Modal -->
+    <div class="auth-modal" id="auth-modal" aria-hidden="true" role="dialog" aria-labelledby="auth-title">
+      <form class="auth-card" id="auth-form" autocomplete="off">
+        <div class="auth-head">
+          <h2 class="auth-title" id="auth-title">دخول محرر YQ ARCH</h2>
+          <button type="button" class="editor-close" id="auth-close-btn" aria-label="Close">✕</button>
+        </div>
+        <p class="auth-sub" id="auth-sub">أدخل كلمة المرور لفتح المحرر البصري</p>
+        <div class="field-group">
+          <input class="field-input is-ltr" type="password" id="auth-password" placeholder="••••••••••••" required>
+          <span class="auth-error" id="auth-error" role="alert"></span>
+        </div>
+        <div class="auth-actions">
+          <button type="submit" class="action-btn is-primary" id="auth-submit-btn">دخول</button>
+          <button type="button" class="action-btn" id="auth-cancel-btn">إلغاء</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 4-Tab Visual Editor Drawer (Unlocked only after 5-tap + Password) -->
+    <div class="editor-backdrop" id="editor-backdrop"></div>
+    <aside class="editor-drawer" id="editor-drawer" aria-hidden="true">
+      <div class="editor-header">
+        <div class="editor-title-group">
+          <h2 class="editor-title" id="editor-title-heading">محرر YQ ARCH</h2>
+          <span class="editor-subtitle" id="draft-status">تعديل مباشر</span>
+        </div>
+        <button type="button" class="editor-close" id="editor-close-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="editor-tabs" role="tablist">
+        <button type="button" class="editor-tab is-active" id="tab-btn-profile" role="tab" aria-selected="true" data-tab="profile">الهوية</button>
+        <button type="button" class="editor-tab" id="tab-btn-socials" role="tab" aria-selected="false" data-tab="socials">السوشيال</button>
+        <button type="button" class="editor-tab" id="tab-btn-prompts" role="tab" aria-selected="false" data-tab="prompts">Prompt</button>
+        <button type="button" class="editor-tab" id="tab-btn-works" role="tab" aria-selected="false" data-tab="works">أعمالي</button>
+      </div>
+
+      <div class="editor-body">
+        <div class="editor-panel is-active" data-panel="profile">
+          <div class="field-group">
+            <label class="field-label" id="lbl-avatar">الصورة الشخصية</label>
+            <div class="avatar-editor-box">
+              <div class="avatar-editor-preview" id="ed-avatar-preview"></div>
+              <div class="avatar-editor-controls">
+                <div class="avatar-editor-btns">
+                  <label class="mini-btn" id="lbl-upload-avatar" for="ed-avatar-file" style="cursor:pointer">رفع صورة جديدة</label>
+                  <input type="file" id="ed-avatar-file" accept="image/*" hidden>
+                  <button type="button" class="mini-btn is-danger" id="ed-avatar-remove">إزالة</button>
+                </div>
+                <input class="field-input is-ltr" type="text" id="ed-avatar-url" placeholder="./assets/yousef-avatar.jpg">
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="lbl-name" for="ed-name">الاسم</label>
+            <input class="field-input is-ltr" type="text" id="ed-name">
+          </div>
+
+          <div class="field-row">
+            <div class="field-group"><label class="field-label" id="lbl-role-ar" for="ed-title">المسمى (عربي)</label><input class="field-input" type="text" id="ed-title"></div>
+            <div class="field-group"><label class="field-label" id="lbl-role-en" for="ed-title-en">Role (English)</label><input class="field-input is-ltr" type="text" id="ed-title-en"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group"><label class="field-label" id="lbl-bio-ar" for="ed-bio">النبذة (عربي)</label><input class="field-input" type="text" id="ed-bio"></div>
+            <div class="field-group"><label class="field-label" id="lbl-bio-en" for="ed-bio-en">Bio (English)</label><input class="field-input is-ltr" type="text" id="ed-bio-en"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group"><label class="field-label" id="lbl-email" for="ed-email">الإيميل</label><input class="field-input is-ltr" type="email" id="ed-email"></div>
+            <div class="field-group"><label class="field-label" id="lbl-phone" for="ed-phone">رقم الهاتف</label><input class="field-input is-ltr" type="tel" id="ed-phone"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group"><label class="field-label" id="lbl-brand" for="ed-brand">اسم البراند</label><input class="field-input is-ltr" type="text" id="ed-brand"></div>
+            <div class="field-group"><label class="field-label" id="lbl-domain" for="ed-domain">النص الفرعي بالأعلى</label><input class="field-input is-ltr" type="text" id="ed-domain"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="lbl-footer" for="ed-footer-note">نص الفوتر</label>
+            <input class="field-input" type="text" id="ed-footer-note">
+          </div>
+
+          <label class="toggle-row">
+            <span class="toggle-text">
+              <span class="toggle-title" id="lbl-cad-title">خلفية أدوات AutoCAD المتحركة</span>
+              <span class="toggle-desc" id="lbl-cad-desc">نمط كثيف متحرك ومتفاعل مع المؤشر</span>
+            </span>
+            <input type="checkbox" class="toggle-checkbox" id="ed-cad-pattern">
+          </label>
+        </div>
+
+        <div class="editor-panel" data-panel="socials">
+          <button type="button" class="add-item-btn" id="add-social-btn">+ إضافة حساب سوشيال</button>
+          <div class="editor-list" id="ed-socials-list"></div>
+        </div>
+
+        <div class="editor-panel" data-panel="prompts">
+          <button type="button" class="add-item-btn" id="add-prompt-btn">+ إضافة برومبت جديد (صورة + ملف .md)</button>
+          <div class="editor-list" id="ed-prompts-list"></div>
+        </div>
+
+        <div class="editor-panel" data-panel="works">
+          <button type="button" class="add-item-btn" id="add-work-btn">+ إضافة منشور عمل (عدة صور + عنوان)</button>
+          <div class="editor-list" id="ed-works-list"></div>
+        </div>
+      </div>
+
+      <div class="editor-footer">
+        <div class="editor-export-grid">
+          <button type="button" class="action-btn is-primary" id="copy-json-btn">نسخ JSON</button>
+          <a class="action-btn" id="open-github-config" href="https://github.com/yqarch/yqarch.github.io/edit/main/config.json" target="_blank" rel="noopener noreferrer">لصق في GitHub ↗</a>
+          <button type="button" class="action-btn" id="export-json-btn">تنزيل config.json</button>
+          <button type="button" class="action-btn" id="export-html-btn">تصدير HTML مستقل</button>
+        </div>
+        <div class="editor-utility-row">
+          <div class="utility-links">
+            <label class="utility-link" id="import-json-label" for="import-json-input" style="cursor:pointer">استيراد JSON</label>
+            <input type="file" id="import-json-input" accept="application/json,.json" hidden>
+            <button type="button" class="utility-link is-danger" id="reset-draft-btn">استعادة الأصل</button>
+          </div>
+          <button type="button" class="utility-link" id="lock-editor-btn">قفل المحرر</button>
+        </div>
+      </div>
+    </aside>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
