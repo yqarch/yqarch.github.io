@@ -6,7 +6,6 @@
     "pageTitleEn": "Yousef Qarqaz | Architect — YQ ARCH",
     "metaDescription": "الصفحة الرسمية للمهندس المعماري يوسف قرقز — أعمالي المعمارية، برومبتات التصميم المعماري بصيغة .md، وروابط التواصل.",
     "logo": "./assets/logo-dark.jpg",
-    "showEditButton": false,
     "defaultLang": "ar",
     "defaultTab": "prompts",
     "cadPattern": true,
@@ -26,7 +25,6 @@
   },
   "socials": [
     {
-      "id": "soc-ig",
       "platform": "instagram",
       "label": "Instagram",
       "handle": "@yq_arch",
@@ -34,7 +32,6 @@
       "visible": true
     },
     {
-      "id": "soc-be",
       "platform": "behance",
       "label": "Behance",
       "handle": "yusefqz",
@@ -42,7 +39,6 @@
       "visible": true
     },
     {
-      "id": "soc-li",
       "platform": "linkedin",
       "label": "LinkedIn",
       "handle": "Yousef J. Qarqaz",
@@ -50,7 +46,6 @@
       "visible": true
     },
     {
-      "id": "soc-wa",
       "platform": "whatsapp",
       "label": "WhatsApp",
       "handle": "+962 77 681 0996",
@@ -58,7 +53,6 @@
       "visible": true
     },
     {
-      "id": "soc-fb",
       "platform": "facebook",
       "label": "Facebook",
       "handle": "Yousef Qarqaz",
@@ -77,7 +71,6 @@
   "prompts": [
     {
       "id": "prm-2",
-      "number": "02",
       "title": "فيلا حجرية معاصرة بإضاءة الغسق",
       "titleEn": "Contemporary Limestone Villa at Twilight",
       "description": "برومبت إظهار خارجي لفيلا حجر طبيعي وخرسانة داكنة مع مسبح عاكس وإضاءة دافئة.",
@@ -86,13 +79,11 @@
       "image": "./assets/prompt-villa.jpg",
       "mdFileName": "limestone-villa-twilight.md",
       "mdUrl": "./prompts/limestone-villa-twilight.md",
-      "mdContent": "# Contemporary Limestone Villa — Twilight ArchViz\n\n## Prompt\n```text\nUltra-realistic architectural visualization of a contemporary minimalist limestone and dark charcoal concrete villa at twilight, cantilevered flat concrete roof slabs, warm recessed LED architectural lighting glowing through floor-to-ceiling frameless glass facades, serene infinity reflection pool mirroring the warm interior glow, Mediterranean olive trees and native grasses, ArchDaily editorial photography, shot on Tilt-Shift 24mm lens, f/8, crisp architectural geometry, moody dusk sky --ar 16:9 --stylize 250 --v 6.1\n```\n\n## Notes\n- **Palette:** Charcoal Black (`#1C1C1C`), Warm Limestone (`#EDE6D8`), Warm 2700K interior lighting.\n- **By:** Yousef Qarqaz (`@yq_arch`)",
       "featured": true,
       "visible": true
     },
     {
       "id": "prm-1",
-      "number": "01",
       "title": "صالة معيشة مينيمالست بالترافرتين والخشب الداكن",
       "titleEn": "Minimalist Travertine & Dark Oak Living Room",
       "description": "برومبت تصميم داخلي يوازن بين حجر الترافرتين الدافئ والخشب الفحمي وإضاءة النهار الطبيعية.",
@@ -101,7 +92,6 @@
       "image": "./assets/work-interior.jpg",
       "mdFileName": "travertine-living-interior.md",
       "mdUrl": "./prompts/travertine-living-interior.md",
-      "mdContent": "# Minimalist Travertine Living Room — Interior ArchViz\n\n## Prompt\n```text\nEditorial architectural interior photography of a luxury minimalist living room, floor-to-ceiling warm bone-white travertine stone feature wall, matte charcoal dark oak wood cabinetry with recessed display niche, low-profile bouclé modular sofa, travertine monolithic coffee table, cognac leather lounge chairs, crisp linear recessed ceiling light, natural daylight streaming through black-framed garden glass doors, quiet luxury aesthetic, ArchDaily & Architectural Digest style, 35mm architectural lens --ar 16:9 --stylize 200 --v 6.1\n```\n\n## Materials\n- **Stone:** Honed Roman Travertine\n- **Wood:** Matte Charcoal Oak\n- **By:** Yousef Qarqaz (`@yq_arch`)",
       "featured": false,
       "visible": true
     }
@@ -120,7 +110,6 @@
   "works": [
     {
       "id": "wrk-2",
-      "number": "02",
       "title": "فيلا حجرية معاصرة — الواجهات والفناء والداخل",
       "titleEn": "Contemporary Limestone Residence — Full Series",
       "category": "عمارة سكنية",
@@ -135,12 +124,10 @@
         "./assets/work-interior.jpg"
       ],
       "url": "https://www.behance.net/yusefqz",
-      "featured": true,
       "visible": true
     },
     {
       "id": "wrk-1",
-      "number": "01",
       "title": "دراسة تصميم داخلي — فراغ الترافرتين والدرج المعدني",
       "titleEn": "Interior Study — Travertine & Blackened Steel Stair",
       "category": "تصميم داخلي",
@@ -154,7 +141,6 @@
         "./assets/work-courtyard.jpg"
       ],
       "url": "https://www.behance.net/yusefqz",
-      "featured": false,
       "visible": true
     }
   ]
