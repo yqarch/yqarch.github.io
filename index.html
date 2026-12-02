@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yousef Qarqaz | مهندس معماري — YQ ARCH</title>
+  <meta name="description" content="الصفحة الرسمية للمهندس المعماري يوسف قرقز — أعمالي المعمارية، برومبتات التصميم المعماري بصيغة .md، وروابط التواصل.">
+  <meta name="theme-color" content="#1c1c1c">
+  <meta property="og:title" content="Yousef Qarqaz | YQ ARCH">
+  <meta property="og:description" content="Architect — Selected Works, Architectural Prompts (.md), and Direct Contact.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Dense Small Animated AutoCAD Ribbon Tools Background -->
+  <canvas class="cad-bg-canvas" id="cad-bg" aria-hidden="true"></canvas>
+  <div class="cad-hud" id="cad-hud" aria-hidden="true">
+    <span class="cad-hud-dot"></span>
+    <span>OSNAP</span>
+    <span id="cad-coords">X:000.00  Y:000.00  1:50</span>
+  </div>
+
+  <div id="app-root">
+    <div class="page-shell">
+      <nav class="topbar" aria-label="YQ ARCH Navigation">
+        <div class="topbar-brand">
+          <div class="brand-logo-wrap" id="brand-logo-wrap"></div>
+          <div class="brand-meta">
+            <span class="brand-wordmark" id="brand-wordmark">YQ ARCH</span>
+            <span class="brand-sub" id="brand-sub">yq-arch / links</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="topbar-btn is-lang" id="lang-toggle-btn" aria-label="Switch to English">EN</button>
+          <button type="button" class="topbar-btn icon-only" id="copy-page-btn" title="نسخ رابط الصفحة" aria-label="نسخ رابط الصفحة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+          </button>
+          <button type="button" class="topbar-btn is-accent" id="open-editor-btn" aria-label="Edit page">
+            <span class="draft-dot" id="draft-dot" hidden></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>
+            </svg>
+            <span id="edit-btn-label">تعديل</span>
+          </button>
+        </div>
+      </nav>
+
+      <main>
+        <header class="profile">
+          <div class="profile-identity">
+            <div class="avatar-frame" id="avatar-frame"></div>
+            <div class="profile-text">
+              <h1 class="profile-name" id="profile-name">Yousef Qarqaz</h1>
+              <p class="profile-role" id="profile-role">
+                <span class="role-dot" aria-hidden="true"></span>
+                <span id="profile-role-text"></span>
+              </p>
+              <p class="profile-bio" id="profile-bio"></p>
+            </div>
+          </div>
+
+          <div class="contact-strip" id="contact-strip"></div>
+          <ul class="social-grid" id="social-grid"></ul>
+        </header>
+
+        <!-- 2-Tab Switcher: Prompt | Works (All tab removed) -->
+        <div class="section-nav" role="group">
+          <button type="button" class="section-nav-btn is-active" data-filter="prompts">
+            <span id="nav-prompts-label">Prompt</span>
+            <span class="nav-count" id="nav-prompts-count">00</span>
+          </button>
+          <button type="button" class="section-nav-btn" data-filter="works">
+            <span id="nav-works-label">أعمالي</span>
+            <span class="nav-count" id="nav-works-count">00</span>
+          </button>
+        </div>
+
+        <!-- Prompts Section -->
+        <section class="content-section" id="prompts-section" aria-labelledby="prompts-title">
+          <div class="section-header">
+            <div>
+              <div class="section-title-row">
+                <h2 class="section-title is-latin" id="prompts-title">Prompt</h2>
+                <span class="section-count" id="prompts-count">00</span>
+              </div>
+              <p class="section-subtitle" id="prompts-subtitle"></p>
+            </div>
+          </div>
+
+          <div class="prompt-grid" id="prompts-grid"></div>
+
+          <div class="expand-wrap" id="prompts-expand-wrap" hidden>
+            <button type="button" class="expand-btn" id="prompts-expand-btn" aria-expanded="false">
+              <span id="prompts-expand-label">عرض المزيد</span>
+              <span class="expand-chevron" aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Multi-Photo Works Section -->
+        <section class="content-section" id="works-section" aria-labelledby="works-title" hidden>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" id="works-title">أعمالي</h2>
+              <p class="section-subtitle" id="works-subtitle"></p>
+            </div>
+            <a class="section-pill-link" id="works-portfolio-link" href="https://www.behance.net/yusefqz" target="_blank" rel="noopener noreferrer">Behance ↗</a>
+          </div>
+
+          <div class="works-list" id="works-list"></div>
+
+          <div class="expand-wrap" id="works-expand-wrap" hidden>
+            <button type="button" class="expand-btn" id="works-expand-btn" aria-expanded="false">
+              <span id="works-expand-label">عرض المزيد</span>
+              <span class="expand-chevron" aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span class="footer-brand" id="footer-note">YQ ARCH</span>
+        <button type="button" class="footer-edit-link" id="footer-edit-btn">فتح المحرر (Ctrl+E)</button>
+      </footer>
+    </div>
+
+    <!-- Multi-Photo Gallery Lightbox -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+      <div class="lightbox-inner">
+        <div class="lightbox-stage">
+          <button type="button" class="gallery-arrow is-prev" id="lightbox-prev" aria-label="Previous">‹</button>
+          <img class="lightbox-img" id="lightbox-img" src="" alt="">
+          <button type="button" class="gallery-arrow is-next" id="lightbox-next" aria-label="Next">›</button>
+        </div>
+        <div class="lightbox-bar">
+          <div class="lightbox-meta">
+            <span id="lightbox-title"></span>
+            <span class="lightbox-counter" id="lightbox-counter"></span>
+          </div>
+          <button type="button" class="btn-outline" id="lightbox-close">إغلاق ✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Tab Visual Editor Drawer -->
+    <div class="editor-backdrop" id="editor-backdrop"></div>
+    <aside class="editor-drawer" id="editor-drawer" aria-hidden="true">
+      <div class="editor-header">
+        <div class="editor-title-group">
+          <h2 class="editor-title" id="editor-title-heading">محرر YQ ARCH</h2>
+          <span class="editor-subtitle" id="draft-status">تعديل مباشر بدون سيرفر</span>
+        </div>
+        <button type="button" class="editor-close" id="editor-close-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="editor-tabs" role="tablist">
+        <button type="button" class="editor-tab is-active" id="tab-btn-profile" role="tab" aria-selected="true" data-tab="profile">الهوية</button>
+        <button type="button" class="editor-tab" id="tab-btn-socials" role="tab" aria-selected="false" data-tab="socials">السوشيال</button>
+        <button type="button" class="editor-tab" id="tab-btn-prompts" role="tab" aria-selected="false" data-tab="prompts">Prompt</button>
+        <button type="button" class="editor-tab" id="tab-btn-works" role="tab" aria-selected="false" data-tab="works">أعمالي</button>
+      </div>
+
+      <div class="editor-body">
+        <div class="editor-panel is-active" data-panel="profile">
+          <div class="field-group">
+            <label class="field-label" id="lbl-avatar">الصورة الشخصية</label>
+            <div class="avatar-editor-box">
+              <div class="avatar-editor-preview" id="ed-avatar-preview"></div>
+              <div class="avatar-editor-controls">
+                <div class="avatar-editor-btns">
+                  <label class="mini-btn is-active" id="lbl-upload-avatar" for="ed-avatar-file" style="cursor:pointer">رفع صورة جديدة</label>
+                  <input type="file" id="ed-avatar-file" accept="image/*" hidden>
+                  <button type="button" class="mini-btn is-danger" id="ed-avatar-remove">إزالة</button>
+                </div>
+                <input class="field-input is-ltr" type="text" id="ed-avatar-url" placeholder="./assets/yousef-avatar.jpg">
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="lbl-name" for="ed-name">الاسم</label>
+            <input class="field-input is-ltr" type="text" id="ed-name">
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" id="lbl-role-ar" for="ed-title">المسمى (عربي)</label>
+              <input class="field-input" type="text" id="ed-title">
+            </div>
+            <div class="field-group">
+              <label class="field-label" id="lbl-role-en" for="ed-title-en">Role (English)</label>
+              <input class="field-input is-ltr" type="text" id="ed-title-en">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" id="lbl-bio-ar" for="ed-bio">النبذة (عربي)</label>
+              <input class="field-input" type="text" id="ed-bio">
+            </div>
+            <div class="field-group">
+              <label class="field-label" id="lbl-bio-en" for="ed-bio-en">Bio (English)</label>
+              <input class="field-input is-ltr" type="text" id="ed-bio-en">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" id="lbl-email" for="ed-email">الإيميل</label>
+              <input class="field-input is-ltr" type="email" id="ed-email">
+            </div>
+            <div class="field-group">
+              <label class="field-label" id="lbl-phone" for="ed-phone">رقم الهاتف</label>
+              <input class="field-input is-ltr" type="tel" id="ed-phone">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" id="lbl-brand" for="ed-brand">اسم البراند</label>
+              <input class="field-input is-ltr" type="text" id="ed-brand">
+            </div>
+            <div class="field-group">
+              <label class="field-label" id="lbl-domain" for="ed-domain">النص الفرعي بالأعلى</label>
+              <input class="field-input is-ltr" type="text" id="ed-domain">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" id="lbl-footer" for="ed-footer-note">نص الفوتر</label>
+            <input class="field-input" type="text" id="ed-footer-note">
+          </div>
+
+          <label class="toggle-row">
+            <span class="toggle-text">
+              <span class="toggle-title" id="lbl-cad-title">خلفية أدوات AutoCAD المتحركة</span>
+              <span class="toggle-desc" id="lbl-cad-desc">نمط كثيف متحرك لأيقونات Modify وDraw في AutoCAD</span>
+            </span>
+            <input type="checkbox" class="toggle-checkbox" id="ed-cad-pattern">
+          </label>
+
+          <label class="toggle-row">
+            <span class="toggle-text">
+              <span class="toggle-title" id="lbl-edit-title">إظهار زر «تعديل» للزوار</span>
+              <span class="toggle-desc" id="lbl-edit-desc">بعد إخفائه افتح المحرر دائماً عبر ?edit=1 أو Ctrl+E</span>
+            </span>
+            <input type="checkbox" class="toggle-checkbox" id="ed-show-edit">
+          </label>
+        </div>
+
+        <div class="editor-panel" data-panel="socials">
+          <button type="button" class="add-item-btn" id="add-social-btn">+ إضافة حساب سوشيال</button>
+          <div class="editor-list" id="ed-socials-list"></div>
+        </div>
+
+        <div class="editor-panel" data-panel="prompts">
+          <button type="button" class="add-item-btn" id="add-prompt-btn">+ إضافة برومبت جديد (صورة + ملف .md)</button>
+          <div class="editor-list" id="ed-prompts-list"></div>
+        </div>
+
+        <div class="editor-panel" data-panel="works">
+          <button type="button" class="add-item-btn" id="add-work-btn">+ إضافة منشور عمل (عدة صور + عنوان)</button>
+          <div class="editor-list" id="ed-works-list"></div>
+        </div>
+      </div>
+
+      <div class="editor-footer">
+        <div class="editor-export-grid">
+          <button type="button" class="action-btn is-primary" id="export-json-btn">تنزيل config.json</button>
+          <button type="button" class="action-btn" id="copy-json-btn">نسخ JSON</button>
+          <button type="button" class="action-btn is-full" id="export-html-btn">تصدير صفحة index.html مستقلة بالكامل</button>
+        </div>
+        <div class="editor-utility-row">
+          <div class="utility-links">
+            <label class="utility-link" id="import-json-label" for="import-json-input" style="cursor:pointer">استيراد JSON</label>
+            <input type="file" id="import-json-input" accept="application/json,.json" hidden>
+            <button type="button" class="utility-link is-danger" id="reset-draft-btn">استعادة الأصل</button>
+          </div>
+          <span dir="ltr">Ctrl + E</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Embedded Fallback Config -->
+  <script id="embedded-config" type="application/json">
+  {
+    "site": {
+      "brandName": "YQ ARCH",
+      "domainLabel": "yq-arch / links",
+      "pageTitle": "Yousef Qarqaz | مهندس معماري — YQ ARCH",
+      "pageTitleEn": "Yousef Qarqaz | Architect — YQ ARCH",
+      "metaDescription": "الصفحة الرسمية للمهندس المعماري يوسف قرقز — أعمالي المعمارية، برومبتات التصميم المعماري بصيغة .md، وروابط التواصل.",
+      "logo": "./assets/logo-dark.jpg",
+      "showEditButton": true,
+      "defaultLang": "ar",
+      "defaultTab": "prompts",
+      "cadPattern": true,
+      "footerNote": "YQ ARCH — Yousef Qarqaz Architecture",
+      "footerNoteEn": "YQ ARCH — Yousef Qarqaz Architecture"
+    },
+    "profile": {
+      "name": "Yousef Qarqaz",
+      "title": "مهندس معماري · Architect",
+      "titleEn": "Architect · Architectural Designer",
+      "bio": "تصميم معماري، تصميم داخلي، وإظهار معماري بالذكاء الاصطناعي.",
+      "bioEn": "Architectural design, interior spaces, and AI-driven architectural visualization.",
+      "handle": "@yq_arch",
+      "avatar": "./assets/yousef-avatar.jpg",
+      "email": "yusefqz96@gmail.com",
+      "phone": "+962776810996"
+    },
+    "socials": [
+      { "id": "soc-ig", "platform": "instagram", "label": "Instagram", "handle": "@yq_arch", "url": "https://www.instagram.com/yq_arch?lqvp=MXRucTl5b3IydDJw", "visible": true },
+      { "id": "soc-be", "platform": "behance", "label": "Behance", "handle": "yusefqz", "url": "https://www.behance.net/yusefqz", "visible": true },
+      { "id": "soc-li", "platform": "linkedin", "label": "LinkedIn", "handle": "Yousef J. Qarqaz", "url": "https://www.linkedin.com/in/yousef-j-qarqaz-23036b313/", "visible": true },
+      { "id": "soc-wa", "platform": "whatsapp", "label": "WhatsApp", "handle": "+962 77 681 0996", "url": "https://wa.me/message/KPBYNGTV6HX6E1", "visible": true },
+      { "id": "soc-fb", "platform": "facebook", "label": "Facebook", "handle": "Yousef Qarqaz", "url": "https://www.facebook.com/share/1JNgfo2NSU/", "visible": true }
+    ],
+    "promptsSection": {
+      "title": "Prompt",
+      "titleEn": "Prompt",
+      "subtitle": "برومبتات الإنستغرام — اضغط لتحميل ملف .md أو نسخه مباشرة",
+      "subtitleEn": "Instagram architectural prompts — download the .md file or copy directly",
+      "initialVisibleCount": 4,
+      "autoNumber": true
+    },
+    "prompts": [
+      {
+        "id": "prm-2",
+        "number": "02",
+        "title": "فيلا حجرية معاصرة بإضاءة الغسق",
+        "titleEn": "Contemporary Limestone Villa at Twilight",
+        "description": "برومبت إظهار خارجي لفيلا حجر طبيعي وخرسانة داكنة مع مسبح عاكس وإضاءة دافئة.",
+        "descriptionEn": "Exterior ArchViz prompt for a limestone and dark concrete villa with reflection pool and warm twilight lighting.",
+        "tag": "Exterior · AI Arch",
+        "image": "./assets/prompt-villa.jpg",
+        "mdFileName": "limestone-villa-twilight.md",
+        "mdUrl": "./prompts/limestone-villa-twilight.md",
+        "mdContent": "# Contemporary Limestone Villa — Twilight ArchViz\n\n## Prompt\n```text\nUltra-realistic architectural visualization of a contemporary minimalist limestone and dark charcoal concrete villa at twilight, cantilevered flat concrete roof slabs, warm recessed LED architectural lighting glowing through floor-to-ceiling frameless glass facades, serene infinity reflection pool mirroring the warm interior glow, Mediterranean olive trees and native grasses, ArchDaily editorial photography, shot on Tilt-Shift 24mm lens, f/8, crisp architectural geometry, moody dusk sky --ar 16:9 --stylize 250 --v 6.1\n```\n\n## Notes\n- **Palette:** Charcoal Black (`#1C1C1C`), Warm Limestone (`#EDE6D8`), Warm 2700K interior lighting.\n- **By:** Yousef Qarqaz (`@yq_arch`)",
+        "featured": true,
+        "visible": true
+      },
+      {
+        "id": "prm-1",
+        "number": "01",
+        "title": "صالة معيشة مينيمالست بالترافرتين والخشب الداكن",
+        "titleEn": "Minimalist Travertine & Dark Oak Living Room",
+        "description": "برومبت تصميم داخلي يوازن بين حجر الترافرتين الدافئ والخشب الفحمي وإضاءة النهار الطبيعية.",
+        "descriptionEn": "Interior visualization prompt balancing honed travertine stone, smoked charcoal oak, and crisp daylight shadows.",
+        "tag": "Interior · AI Arch",
+        "image": "./assets/work-interior.jpg",
+        "mdFileName": "travertine-living-interior.md",
+        "mdUrl": "./prompts/travertine-living-interior.md",
+        "mdContent": "# Minimalist Travertine Living Room — Interior ArchViz\n\n## Prompt\n```text\nEditorial architectural interior photography of a luxury minimalist living room, floor-to-ceiling warm bone-white travertine stone feature wall, matte charcoal dark oak wood cabinetry with recessed display niche, low-profile bouclé modular sofa, travertine monolithic coffee table, cognac leather lounge chairs, crisp linear recessed ceiling light, natural daylight streaming through black-framed garden glass doors, quiet luxury aesthetic, ArchDaily & Architectural Digest style, 35mm architectural lens --ar 16:9 --stylize 200 --v 6.1\n```\n\n## Materials\n- **Stone:** Honed Roman Travertine\n- **Wood:** Matte Charcoal Oak\n- **By:** Yousef Qarqaz (`@yq_arch`)",
+        "featured": false,
+        "visible": true
+      }
+    ],
+    "worksSection": {
+      "title": "أعمالي",
+      "titleEn": "Selected Works",
+      "subtitle": "منشورات معمارية متعددة الصور — اضغط على أي صورة للتكبير والتنقّل",
+      "subtitleEn": "Multi-photo architectural posts — tap any photo to inspect full screen",
+      "portfolioUrl": "https://www.behance.net/yusefqz",
+      "portfolioLabel": "Behance",
+      "portfolioLabelEn": "Behance",
+      "initialVisibleCount": 4,
+      "autoNumber": true
+    },
+    "works": [
+      {
+        "id": "wrk-2",
+        "number": "02",
+        "title": "فيلا حجرية معاصرة — الواجهات والفناء والداخل",
+        "titleEn": "Contemporary Limestone Residence — Full Series",
+        "category": "عمارة سكنية",
+        "categoryEn": "Residential",
+        "meta": "عمّان · 2026",
+        "metaEn": "Amman · 2026",
+        "description": "مجموعة لقطات متكاملة لمشروع فيلا معاصرة بالحجر الطبيعي والخرسانة الداكنة مع فناء داخلي بارتفاع مزدوج وصالة معيشة هادئة.",
+        "descriptionEn": "Complete visual set of a contemporary limestone and charcoal concrete residence featuring a double-height courtyard and calm interior living spaces.",
+        "images": ["./assets/prompt-villa.jpg", "./assets/work-courtyard.jpg", "./assets/work-interior.jpg"],
+        "url": "https://www.behance.net/yusefqz",
+        "featured": true,
+        "visible": true
+      },
+      {
+        "id": "wrk-1",
+        "number": "01",
+        "title": "دراسة تصميم داخلي — فراغ الترافرتين والدرج المعدني",
+        "titleEn": "Interior Study — Travertine & Blackened Steel Stair",
+        "category": "تصميم داخلي",
+        "categoryEn": "Interior Design",
+        "meta": "الأردن · 2025",
+        "metaEn": "Jordan · 2025",
+        "description": "سلسلة لقطات تركز على تفاعل الضوء الطبيعي والظلال الهندسية مع حجر الترافرتين والحديد الفحمي.",
+        "descriptionEn": "Interior study focusing on geometric daylight shadows over Roman travertine cladding and matte charcoal steel.",
+        "images": ["./assets/work-interior.jpg", "./assets/work-courtyard.jpg"],
+        "url": "https://www.behance.net/yusefqz",
+        "featured": false,
+        "visible": true
+      }
+    ]
+  }
+  </script>
+  <script src="./app.js"></script>
+</body>
+</html>
