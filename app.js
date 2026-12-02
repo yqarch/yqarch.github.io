@@ -204,18 +204,192 @@
   };
 
   const PLATFORM_CATALOG = {
-    instagram: { name: 'Instagram', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>' },
-    behance: { name: 'Behance', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h5a2.5 2.5 0 0 1 0 5H3V7z"/><path d="M3 12h5.5a2.7 2.7 0 0 1 0 5.4H3V12z"/><path d="M14.5 14h6.5a3.2 3.2 0 1 0-1.1 2.4"/><path d="M15 8.5h5"/></svg>' },
-    linkedin: { name: 'LinkedIn', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2a2.5 2.5 0 0 1 5 0v3"/></svg>' },
-    whatsapp: { name: 'WhatsApp', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l1.4-4.3A8.5 8.5 0 1 1 8.3 19.6L3 20z"/><path d="M9.5 9.2c.2-.5.5-.5.8-.5h.6c.2 0 .5.1.6.4l.8 1.9c.1.2.1.5-.1.7l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.2.5-.2.7-.1l1.9.8c.3.1.4.4.4.6v.6c0 .3 0 .6-.5.8-.7.3-2.1.4-4.2-.6a10.4 10.4 0 0 1-4.1-4.1c-1-2.1-.9-3.5-.6-4.2z"/></svg>' },
-    facebook: { name: 'Facebook', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v4H8v7h4v-7h3l1-4h-4V7.5A1.5 1.5 0 0 1 13.5 6H15V3z"/></svg>' },
-    youtube: { name: 'YouTube', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><polygon points="10,9.2 15.5,12 10,14.8" fill="currentColor" stroke="none"/></svg>' },
-    tiktok: { name: 'TikTok', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>' },
-    x: { name: 'X', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20"/></svg>' },
-    pinterest: { name: 'Pinterest', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 19l1.8-6.5m-1.5.5c-.5-1.4-.2-3.5 1.5-4.3 1.9-.9 4.2.2 4.4 2.4.2 2.1-1.3 4-3.1 4-.8 0-1.4-.5-1.6-1.1"/></svg>' },
-    telegram: { name: 'Telegram', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11.2l6.2 2.2L17.8 7l-6.1 8.2.2 4.8 3.1-3.1 4.4 2.1L21 4z"/></svg>' },
-    email: { name: 'Email', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>' },
-    website: { name: 'Website', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>' }
+    instagram: {
+      name: 'Instagram',
+      svg: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ig3d-back" x1="14" y1="84" x2="84" y2="14" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#D45B00"/><stop offset="45%" stop-color="#B8004C"/><stop offset="100%" stop-color="#5118A8"/>
+          </linearGradient>
+          <linearGradient id="ig3d-main" x1="16" y1="80" x2="80" y2="16" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFD43B"/><stop offset="30%" stop-color="#FF731D"/><stop offset="62%" stop-color="#FF176B"/><stop offset="100%" stop-color="#8B2CFF"/>
+          </linearGradient>
+          <linearGradient id="ig3d-shine" x1="20" y1="12" x2="72" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="17" y="19" width="66" height="66" rx="20" stroke="url(#ig3d-back)" stroke-width="11"/>
+        <rect x="14" y="14" width="66" height="66" rx="20" stroke="url(#ig3d-main)" stroke-width="10"/>
+        <rect x="14" y="14" width="66" height="66" rx="20" stroke="url(#ig3d-shine)" stroke-width="3"/>
+        <circle cx="49" cy="49" r="16" stroke="url(#ig3d-back)" stroke-width="9"/>
+        <circle cx="47" cy="47" r="16" stroke="url(#ig3d-main)" stroke-width="8.5"/>
+        <circle cx="47" cy="47" r="16" stroke="url(#ig3d-shine)" stroke-width="2.2"/>
+        <circle cx="67.5" cy="28.5" r="5" fill="url(#ig3d-back)"/>
+        <circle cx="66.5" cy="27.5" r="4.8" fill="url(#ig3d-main)"/>
+        <circle cx="65.2" cy="26.2" r="1.6" fill="#FFF" fill-opacity="0.7"/>
+      </svg>`
+    },
+    behance: {
+      name: 'Behance',
+      svg: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="be3d-back" x1="16" y1="16" x2="84" y2="86" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0039B8"/><stop offset="100%" stop-color="#001D66"/>
+          </linearGradient>
+          <linearGradient id="be3d-main" x1="14" y1="12" x2="80" y2="82" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4B95FF"/><stop offset="48%" stop-color="#0057FF"/><stop offset="100%" stop-color="#0038B8"/>
+          </linearGradient>
+          <linearGradient id="be3d-gloss" x1="48" y1="10" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="17" width="72" height="70" rx="21" fill="url(#be3d-back)"/>
+        <rect x="11" y="12" width="72" height="70" rx="21" fill="url(#be3d-main)"/>
+        <rect x="14" y="15" width="66" height="30" rx="16" fill="url(#be3d-gloss)"/>
+        <text x="47" y="57" text-anchor="middle" fill="#002375" fill-opacity="0.45" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="31" letter-spacing="-1">Bē</text>
+        <text x="46" y="55" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="31" letter-spacing="-1">Bē</text>
+      </svg>`
+    },
+    linkedin: {
+      name: 'LinkedIn',
+      svg: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="li3d-back" x1="16" y1="16" x2="84" y2="86" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#064587"/><stop offset="100%" stop-color="#042954"/>
+          </linearGradient>
+          <linearGradient id="li3d-main" x1="14" y1="12" x2="80" y2="82" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#48A6FF"/><stop offset="50%" stop-color="#0A66C2"/><stop offset="100%" stop-color="#064488"/>
+          </linearGradient>
+          <linearGradient id="li3d-gloss" x1="48" y1="12" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.4"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="17" width="70" height="70" rx="20" fill="url(#li3d-back)"/>
+        <rect x="11" y="12" width="70" height="70" rx="20" fill="url(#li3d-main)"/>
+        <rect x="14" y="15" width="64" height="28" rx="15" fill="url(#li3d-gloss)"/>
+        <g transform="translate(1,2)" fill="#032852" fill-opacity="0.4">
+          <circle cx="30" cy="31" r="5"/>
+          <rect x="25.5" y="40" width="9" height="27" rx="2.5"/>
+          <path d="M42 40h8.5v4c1.8-2.8 5-4.8 9.2-4.8 7 0 11.3 4.5 11.3 12.6V67h-9V53.5c0-3.8-1.8-6-5-6-3.3 0-6 2.3-6 6.2V67h-9V40z"/>
+        </g>
+        <g fill="#FFFFFF">
+          <circle cx="30" cy="31" r="5"/>
+          <rect x="25.5" y="40" width="9" height="27" rx="2.5"/>
+          <path d="M42 40h8.5v4c1.8-2.8 5-4.8 9.2-4.8 7 0 11.3 4.5 11.3 12.6V67h-9V53.5c0-3.8-1.8-6-5-6-3.3 0-6 2.3-6 6.2V67h-9V40z"/>
+        </g>
+      </svg>`
+    },
+    whatsapp: {
+      name: 'WhatsApp',
+      svg: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wa3d-back" x1="18" y1="18" x2="84" y2="86" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#11783C"/><stop offset="100%" stop-color="#094D25"/>
+          </linearGradient>
+          <linearGradient id="wa3d-main" x1="18" y1="12" x2="78" y2="82" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#69F596"/><stop offset="52%" stop-color="#25D366"/><stop offset="100%" stop-color="#128C4A"/>
+          </linearGradient>
+          <linearGradient id="wa3d-gloss" x1="48" y1="12" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M51 15C31.7 15 16 30.2 16 49c0 6.8 2 13.1 5.6 18.4L16 84l17.4-5.2A35.6 35.6 0 0 0 51 83c19.3 0 35-15.2 35-34S70.3 15 51 15z" fill="url(#wa3d-back)"/>
+        <path d="M48 12C28.7 12 13 27.2 13 46c0 6.8 2 13.1 5.6 18.4L13 81l17.4-5.2A35.6 35.6 0 0 0 48 80c19.3 0 35-15.2 35-34S67.3 12 48 12z" fill="url(#wa3d-main)"/>
+        <ellipse cx="48" cy="29" rx="25" ry="13" fill="url(#wa3d-gloss)"/>
+        <path d="M38.2 32.5c-1.2-2.6-2.4-2.7-3.6-2.7h-2.5c-1 0-2.6.4-4 1.9-1.4 1.5-5.2 5.1-5.2 12.4s5.3 14.4 6 15.4c.8 1 10.3 16.4 25.5 22.3 12.6 4.9 15.2 4 17.9 3.7 2.7-.3 8.8-3.6 10-7.1 1.2-3.5 1.2-6.5.9-7.1-.3-.6-1.3-1-2.8-1.7-1.5-.8-8.8-4.3-10.1-4.8-1.4-.5-2.4-.8-3.4.8-1 1.5-3.8 4.8-4.7 5.8-.9 1-1.7 1.1-3.2.4-1.5-.8-6.3-2.3-12-7.4-4.4-4-7.4-8.8-8.3-10.3-.9-1.5-.1-2.3.7-3 .7-.7 1.5-1.7 2.2-2.6.7-.9 1-1.5 1.5-2.5.5-1 .2-1.9-.1-2.6-.4-.8-3.2-7.9-4.5-10.9z" transform="translate(2, 1) scale(0.76) translate(9, 10)" fill="#0A5429" fill-opacity="0.35"/>
+        <path d="M38.2 32.5c-1.2-2.6-2.4-2.7-3.6-2.7h-2.5c-1 0-2.6.4-4 1.9-1.4 1.5-5.2 5.1-5.2 12.4s5.3 14.4 6 15.4c.8 1 10.3 16.4 25.5 22.3 12.6 4.9 15.2 4 17.9 3.7 2.7-.3 8.8-3.6 10-7.1 1.2-3.5 1.2-6.5.9-7.1-.3-.6-1.3-1-2.8-1.7-1.5-.8-8.8-4.3-10.1-4.8-1.4-.5-2.4-.8-3.4.8-1 1.5-3.8 4.8-4.7 5.8-.9 1-1.7 1.1-3.2.4-1.5-.8-6.3-2.3-12-7.4-4.4-4-7.4-8.8-8.3-10.3-.9-1.5-.1-2.3.7-3 .7-.7 1.5-1.7 2.2-2.6.7-.9 1-1.5 1.5-2.5.5-1 .2-1.9-.1-2.6-.4-.8-3.2-7.9-4.5-10.9z" transform="scale(0.76) translate(9, 10)" fill="#FFFFFF"/>
+      </svg>`
+    },
+    facebook: {
+      name: 'Facebook',
+      svg: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fb3d-back" x1="18" y1="18" x2="84" y2="86" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1357B8"/><stop offset="100%" stop-color="#082D6E"/>
+          </linearGradient>
+          <linearGradient id="fb3d-main" x1="20" y1="12" x2="76" y2="84" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#62ADFF"/><stop offset="48%" stop-color="#2882FF"/><stop offset="100%" stop-color="#125AD6"/>
+          </linearGradient>
+          <linearGradient id="fb3d-gloss" x1="48" y1="10" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <circle cx="51" cy="51" r="36" fill="url(#fb3d-back)"/>
+        <circle cx="47" cy="47" r="36" fill="url(#fb3d-main)"/>
+        <ellipse cx="47" cy="27" rx="24" ry="13" fill="url(#fb3d-gloss)"/>
+        <path d="M52.8 82.5V52.8h10l1.6-11.6H52.8v-7.4c0-3.4 1-5.7 5.8-5.7h6.2V17.7c-1.1-.2-4.8-.5-9-.5-8.9 0-15 5.4-15 15.4v8.6H30.7v11.6h10.1v29.7h12z" fill="#111318"/>
+      </svg>`
+    },
+    youtube: {
+      name: 'YouTube',
+      svg: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="yt3d-back" x1="14" y1="22" x2="86" y2="78" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#B00014"/><stop offset="100%" stop-color="#6B000B"/>
+          </linearGradient>
+          <linearGradient id="yt3d-main" x1="14" y1="18" x2="82" y2="76" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FF5463"/><stop offset="50%" stop-color="#FF1628"/><stop offset="100%" stop-color="#C20013"/>
+          </linearGradient>
+          <linearGradient id="yt3d-gloss" x1="48" y1="18" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="11" y="24" width="76" height="54" rx="18" fill="url(#yt3d-back)"/>
+        <rect x="8" y="19" width="76" height="54" rx="18" fill="url(#yt3d-main)"/>
+        <rect x="12" y="22" width="68" height="22" rx="12" fill="url(#yt3d-gloss)"/>
+        <polygon points="39,34 61,47 39,60" fill="#7D000D" fill-opacity="0.45"/>
+        <polygon points="38,32.5 60,45.5 38,58.5" fill="#FFFFFF"/>
+      </svg>`
+    },
+    tiktok: {
+      name: 'TikTok',
+      svg: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M58 18v37.5a15.5 15.5 0 1 1-11.5-15v10.5a5.5 5.5 0 1 0 3.5 5V18h10a18 18 0 0 0 16 16v10.5A28 28 0 0 1 58 38" stroke="#FE2C55" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="translate(3, 3)"/>
+        <path d="M58 18v37.5a15.5 15.5 0 1 1-11.5-15v10.5a5.5 5.5 0 1 0 3.5 5V18h10a18 18 0 0 0 16 16v10.5A28 28 0 0 1 58 38" stroke="#25F4EE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="translate(-3, -2)"/>
+        <path d="M58 18v37.5a15.5 15.5 0 1 1-11.5-15v10.5a5.5 5.5 0 1 0 3.5 5V18h10a18 18 0 0 0 16 16v10.5A28 28 0 0 1 58 38" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`
+    },
+    x: {
+      name: 'X',
+      svg: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="17" width="70" height="70" rx="20" fill="#101012"/>
+        <rect x="11" y="12" width="70" height="70" rx="20" fill="#232327" stroke="rgba(237,230,216,0.28)" stroke-width="2"/>
+        <path d="M29 27h10l10 14 12-14h7L52 46l18 23H60L48 53 35 69h-7l17-20L29 27z" fill="#EDE6D8"/>
+      </svg>`
+    },
+    pinterest: {
+      name: 'Pinterest',
+      svg: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="51" cy="51" r="35" fill="#8A0015"/>
+        <circle cx="47" cy="47" r="35" fill="#E60023"/>
+        <path d="M47 26c-12 0-19 8.2-19 17.5 0 4.3 2.3 9.7 6 11.4.6.3.9.2 1-.4l.9-3.6c.1-.4 0-.7-.2-1-1.2-1.4-2.1-3.9-2.1-6.3 0-6.1 4.6-12 12.5-12 6.8 0 11.5 4.6 11.5 11.2 0 7.5-3.8 12.7-8.7 12.7-2.7 0-4.8-2.3-4.1-5.1.8-3.3 2.3-6.8 2.3-9.2 0-2.1-1.1-3.9-3.5-3.9-2.8 0-5 2.9-5 6.8 0 2.5.8 4.2.8 4.2l-3.3 14c-.9 3.9-.1 9.5 0 10 .1.3.4.4.6.1.3-.4 3.9-5.8 5.1-10.1l2-7.5c1.1 2 4.1 3.7 7.4 3.7 9.7 0 16.7-8.9 16.7-19.9C67.9 34.4 59.3 26 47 26z" fill="#FFFFFF"/>
+      </svg>`
+    },
+    telegram: {
+      name: 'Telegram',
+      svg: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="51" cy="51" r="35" fill="#14699E"/>
+        <circle cx="47" cy="47" r="35" fill="#2AABEE"/>
+        <path d="M64 31L26 45.8c-2.6 1-2.6 2.5-.5 3.1l9.7 3 22.5-14.2c1.1-.7 2-.3 1.2.4L40.7 54.5l-.7 10.1c1 0 1.5-.5 2.1-1l5-4.8 10.3 7.6c1.9 1.1 3.3.5 3.8-1.8l6.8-32c.7-2.8-1.1-4-4-2.6z" fill="#FFFFFF"/>
+      </svg>`
+    },
+    email: {
+      name: 'Email',
+      svg: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="13" y="23" width="72" height="54" rx="16" fill="#7D1812"/>
+        <rect x="10" y="19" width="72" height="54" rx="16" fill="#B3261E"/>
+        <path d="M18 28l28 21 28-21" stroke="#EDE6D8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`
+    },
+    website: {
+      name: 'Website',
+      svg: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="34" fill="#7D1812"/>
+        <circle cx="46" cy="46" r="34" fill="#B3261E"/>
+        <circle cx="46" cy="46" r="22" stroke="#EDE6D8" stroke-width="4"/>
+        <path d="M24 46h44M46 24c7 6 7 38 0 44M46 24c-7 6-7 38 0 44" stroke="#EDE6D8" stroke-width="3.6"/>
+      </svg>`
+    }
   };
 
   let baseConfig = null;
@@ -1007,7 +1181,7 @@
     contactEl.hidden = contactItems.length === 0;
     contactEl.innerHTML = contactItems.join('');
 
-    // Social Links
+    // Social Links (3D Glowing Floating Cards)
     const visibleSocials = socials.filter((s) => s.visible);
     const socialGrid = $('social-grid');
     socialGrid.hidden = visibleSocials.length === 0;
@@ -1018,15 +1192,14 @@
       const targetAttr = isMail ? '' : ' target="_blank" rel="noopener noreferrer"';
       return `
         <li>
-          <a class="social-card" href="${escapeHTML(href)}"${targetAttr}>
-            <span class="social-card-main">
-              <span class="social-icon" aria-hidden="true">${icon}</span>
-              <span class="social-meta">
-                <span class="social-label">${escapeHTML(s.label || PLATFORM_CATALOG[s.platform]?.name || '')}</span>
-                ${s.handle ? `<span class="social-handle">${escapeHTML(s.handle)}</span>` : ''}
-              </span>
-            </span>
+          <a class="social-card" data-platform="${escapeHTML(s.platform)}" href="${escapeHTML(href)}"${targetAttr}>
+            <span class="social-card-bg" aria-hidden="true"></span>
             <span class="social-arrow" aria-hidden="true">↗</span>
+            <span class="social-icon-3d" aria-hidden="true">${icon}</span>
+            <span class="social-meta">
+              <span class="social-label">${escapeHTML(s.label || PLATFORM_CATALOG[s.platform]?.name || '')}</span>
+              ${s.handle ? `<span class="social-handle">${escapeHTML(s.handle)}</span>` : ''}
+            </span>
           </a>
         </li>`;
     }).join('');

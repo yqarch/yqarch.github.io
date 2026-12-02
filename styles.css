@@ -206,37 +206,35 @@ button { background: none; border: none; cursor: pointer; }
 
 .avatar-frame {
   position: relative;
-  width: 90px;
-  height: 90px;
-  border-radius: 22px;
+  width: 118px;
+  height: 118px;
+  border-radius: 26px;
   overflow: hidden;
   flex-shrink: 0;
   background: var(--charcoal);
   border: 1.5px solid var(--border-strong);
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56);
 }
 
 .avatar-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-.avatar-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--bone); background: var(--charcoal); }
+.avatar-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--bone); background: var(--charcoal); }
 
-.profile-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.profile-name { font-family: var(--font-display); font-size: clamp(1.45rem, 4.2vw, 1.82rem); font-weight: 600; line-height: 1.18; letter-spacing: 0.03em; color: var(--bone); direction: ltr; }
+.profile-text { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.profile-name { font-family: var(--font-display); font-size: clamp(1.52rem, 4.4vw, 1.92rem); font-weight: 600; line-height: 1.18; letter-spacing: 0.03em; color: var(--bone); direction: ltr; }
 
 html[dir="rtl"] .profile-name,
 html[dir="rtl"] .brand-wordmark,
 html[dir="rtl"] .brand-sub,
-html[dir="rtl"] .contact-val,
-html[dir="rtl"] .social-handle { text-align: right; }
+html[dir="rtl"] .contact-val { text-align: right; }
 
 html[dir="ltr"] .profile-name,
 html[dir="ltr"] .brand-wordmark,
 html[dir="ltr"] .brand-sub,
-html[dir="ltr"] .contact-val,
-html[dir="ltr"] .social-handle { text-align: left; }
+html[dir="ltr"] .contact-val { text-align: left; }
 
-.profile-role { font-size: 0.91rem; font-weight: 600; color: var(--bone); display: inline-flex; align-items: center; gap: 8px; }
+.profile-role { font-size: 0.94rem; font-weight: 600; color: var(--bone); display: inline-flex; align-items: center; gap: 8px; }
 .role-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-.profile-bio { font-size: 0.87rem; color: var(--bone-secondary); line-height: 1.55; margin-top: 2px; }
+.profile-bio { font-size: 0.88rem; color: var(--bone-secondary); line-height: 1.55; margin-top: 2px; }
 
 .contact-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .contact-pill {
@@ -256,24 +254,186 @@ html[dir="ltr"] .social-handle { text-align: left; }
 .copy-mini:hover { color: var(--bone); border-color: var(--border); background: rgba(237, 230, 216, 0.06); }
 .copy-mini svg { width: 13px; height: 13px; }
 
-.social-grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.social-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.social-card {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 11px 14px; border-radius: var(--radius-md);
-  background: var(--charcoal-glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--border); transition: all 0.22s var(--ease);
+/* 3D Glowing Floating Social Cards */
+.social-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 24px;
+  margin-top: 14px;
 }
-.social-card:hover { background: var(--surface-elevated); border-color: var(--border-strong); transform: translateY(-1px); }
-.social-card-main { display: flex; align-items: center; gap: 11px; min-width: 0; }
-.social-icon { width: 32px; height: 32px; border-radius: 9px; background: rgba(237, 230, 216, 0.05); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; color: var(--bone-secondary); flex-shrink: 0; transition: all 0.2s var(--ease); }
-.social-card:hover .social-icon { color: var(--bone); border-color: var(--accent-border); background: var(--accent-soft); }
-.social-icon svg { width: 16px; height: 16px; }
-.social-meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
-.social-label { font-size: 0.84rem; font-weight: 600; color: var(--bone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.social-handle { font-family: var(--font-mono); font-size: 0.73rem; color: var(--bone-muted); direction: ltr; unicode-bidi: isolate; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.social-arrow { font-family: var(--font-mono); font-size: 0.88rem; color: var(--bone-muted); flex-shrink: 0; transition: transform 0.22s var(--ease), color 0.22s var(--ease); }
-.social-card:hover .social-arrow { color: var(--accent); transform: translate(2px, -2px); }
+
+.social-grid > li {
+  min-width: 0;
+}
+
+.social-grid > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.social-card {
+  --glow-rgb: 237, 230, 216;
+  --glow-rgb-2: 179, 38, 30;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 114px;
+  padding: 14px 16px 15px;
+  border-radius: 18px;
+  background: rgba(26, 26, 28, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(237, 230, 216, 0.12);
+  overflow: visible;
+  direction: ltr;
+  text-align: left;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+
+/* Inner ambient colored glow & luminous bottom-right rim */
+.social-card-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.social-card-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(125% 110% at 88% 22%, rgba(var(--glow-rgb), 0.28) 0%, rgba(var(--glow-rgb-2), 0.12) 45%, transparent 74%),
+    radial-gradient(90% 80% at 15% 100%, rgba(var(--glow-rgb-2), 0.08) 0%, transparent 65%);
+  opacity: 0.85;
+  transition: opacity 0.28s var(--ease);
+}
+
+.social-card-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(145deg, rgba(237, 230, 216, 0.14) 0%, rgba(var(--glow-rgb), 0.12) 55%, rgba(var(--glow-rgb), 0.72) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.72;
+  transition: opacity 0.28s var(--ease);
+}
+
+.social-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--glow-rgb), 0.42);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.52),
+    0 0 28px rgba(var(--glow-rgb), 0.22);
+}
+
+.social-card:hover .social-card-bg::before,
+.social-card:hover .social-card-bg::after {
+  opacity: 1;
+}
+
+/* Per-platform glow color tokens */
+.social-card[data-platform="instagram"] { --glow-rgb: 255, 68, 128; --glow-rgb-2: 255, 168, 48; }
+.social-card[data-platform="facebook"]  { --glow-rgb: 45, 136, 255; --glow-rgb-2: 24, 119, 242; }
+.social-card[data-platform="linkedin"]  { --glow-rgb: 26, 132, 232; --glow-rgb-2: 10, 102, 194; }
+.social-card[data-platform="behance"]   { --glow-rgb: 28, 118, 255; --glow-rgb-2: 0, 87, 255; }
+.social-card[data-platform="whatsapp"]  { --glow-rgb: 37, 211, 102; --glow-rgb-2: 18, 140, 74; }
+.social-card[data-platform="youtube"]   { --glow-rgb: 255, 36, 56;  --glow-rgb-2: 196, 18, 32; }
+.social-card[data-platform="tiktok"]    { --glow-rgb: 37, 244, 238; --glow-rgb-2: 254, 44, 85; }
+.social-card[data-platform="x"]         { --glow-rgb: 237, 230, 216; --glow-rgb-2: 160, 155, 145; }
+.social-card[data-platform="telegram"]  { --glow-rgb: 42, 171, 238; --glow-rgb-2: 28, 138, 204; }
+.social-card[data-platform="pinterest"] { --glow-rgb: 230, 0, 35;   --glow-rgb-2: 179, 38, 30; }
+
+.social-arrow {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: rgba(237, 230, 216, 0.72);
+  align-self: flex-start;
+  line-height: 1;
+  transition: transform 0.24s var(--ease), color 0.24s var(--ease);
+}
+
+.social-card:hover .social-arrow {
+  color: #ffffff;
+  transform: translate(3px, -3px);
+}
+
+.social-icon-3d {
+  position: absolute;
+  top: -17px;
+  right: 10px;
+  width: 82px;
+  height: 82px;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter:
+    drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 18px rgba(var(--glow-rgb), 0.45));
+  transform: rotate(6deg);
+  transition: transform 0.34s var(--ease), filter 0.34s var(--ease);
+}
+
+.social-grid > li:nth-child(even) .social-icon-3d {
+  transform: rotate(-7deg);
+}
+
+.social-card:hover .social-icon-3d {
+  transform: translateY(-5px) scale(1.07) rotate(0deg);
+  filter:
+    drop-shadow(0 16px 24px rgba(0, 0, 0, 0.62))
+    drop-shadow(0 0 28px rgba(var(--glow-rgb), 0.75));
+}
+
+.social-icon-3d svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.social-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 76px;
+  min-width: 0;
+  line-height: 1.3;
+  margin-top: auto;
+}
+
+.social-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.social-handle {
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  color: rgba(237, 230, 216, 0.66);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* ==========================================================================
    2-Tab Section Switcher (Prompt | Works)
@@ -664,9 +824,11 @@ html[dir="ltr"] .editor-drawer { transform: translateX(100%); }
 
 @media (max-width: 560px) {
   .page-shell { padding: 18px 15px 52px; }
-  .profile-identity { gap: 14px; }
-  .avatar-frame { width: 78px; height: 78px; border-radius: 18px; }
-  .contact-strip, .social-grid, .field-row { grid-template-columns: 1fr; }
+  .profile-identity { gap: 15px; }
+  .avatar-frame { width: 100px; height: 100px; border-radius: 22px; }
+  .contact-strip, .field-row { grid-template-columns: 1fr; }
+  .social-grid { grid-template-columns: 1fr; row-gap: 22px; }
+  .social-icon-3d { width: 76px; height: 76px; top: -14px; right: 12px; }
   .md-file-bar { flex-direction: column; align-items: stretch; }
   .md-actions { width: 100%; }
   .md-actions .btn-red, .md-actions .btn-outline { flex: 1; }
