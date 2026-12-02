@@ -19,7 +19,8 @@
     "bio": "تصميم معماري، تصميم داخلي، وإظهار معماري بالذكاء الاصطناعي.",
     "bioEn": "Architectural design, interior spaces, and AI-driven architectural visualization.",
     "handle": "@yq_arch",
-    "avatar": "./assets/yousef-avatar.jpg",
+    "avatar": "./assets/yousef-cutout.webp",
+    "avatarPopout": true,
     "email": "yusefqz96@gmail.com",
     "phone": "+962776810996"
   },
