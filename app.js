@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'yq_arch_links_draft_v4';
+  const STORAGE_KEY = 'yq_arch_links_draft_v5';
   const LANG_KEY = 'yq_arch_lang_v1';
 
   const I18N = {
@@ -1830,6 +1830,22 @@
     $('editor-close-btn').addEventListener('click', closeEditor);
     $('editor-backdrop').addEventListener('click', closeEditor);
 
+    // Hidden 5-tap unlock on YQ ARCH logo (invisible to normal visitors)
+    let logoTaps = 0;
+    let logoTapTimer = null;
+    $('brand-logo-wrap').addEventListener('click', () => {
+      logoTaps++;
+      clearTimeout(logoTapTimer);
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        window.__YQ_ADMIN__ = true;
+        renderPage();
+        openEditor();
+      } else {
+        logoTapTimer = setTimeout(() => { logoTaps = 0; }, 1600);
+      }
+    });
+
     document.addEventListener('keydown', (e) => {
       const lbOpen = $('lightbox').classList.contains('is-open');
       if (lbOpen) {
@@ -1838,7 +1854,7 @@
         else if (e.key === 'ArrowRight') stepLightbox(1);
         return;
       }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e' && (state.site.showEditButton || window.__YQ_ADMIN__)) {
         e.preventDefault();
         isEditorOpen ? closeEditor() : openEditor();
       } else if (e.key === 'Escape' && isEditorOpen) {
@@ -2094,7 +2110,11 @@
     cadEngine.start();
     renderPage();
     bindEvents();
-    if (new URLSearchParams(window.location.search).get('edit') === '1') openEditor();
+    if (new URLSearchParams(window.location.search).get('admin') === 'yq') {
+      window.__YQ_ADMIN__ = true;
+      renderPage();
+      openEditor();
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

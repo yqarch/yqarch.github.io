@@ -6,7 +6,7 @@
     "pageTitleEn": "Yousef Qarqaz | Architect — YQ ARCH",
     "metaDescription": "الصفحة الرسمية للمهندس المعماري يوسف قرقز — أعمالي المعمارية، برومبتات التصميم المعماري بصيغة .md، وروابط التواصل.",
     "logo": "./assets/logo-dark.jpg",
-    "showEditButton": true,
+    "showEditButton": false,
     "defaultLang": "ar",
     "defaultTab": "prompts",
     "cadPattern": true,
