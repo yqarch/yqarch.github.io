@@ -273,7 +273,6 @@
         bioEn: cfg?.profile?.bioEn ?? '',
         handle: cfg?.profile?.handle ?? '@yq_arch',
         avatar: cfg?.profile?.avatar ?? '',
-        avatarPopout: cfg?.profile?.avatarPopout === true,
         email: cfg?.profile?.email ?? '',
         phone: cfg?.profile?.phone ?? ''
       },
@@ -526,11 +525,7 @@
 
     // Profile
     const avatarWrap = $('avatar-frame');
-    avatarWrap.classList.toggle('is-popout', !!(profile.avatar && profile.avatarPopout));
-    if (profile.avatar && profile.avatarPopout) {
-      avatarWrap.innerHTML = `<span class="avatar-backdrop" aria-hidden="true"></span><span class="avatar-cutout"><img src="${escapeHTML(profile.avatar)}" alt="${escapeHTML(profile.name)}" id="profile-avatar-img"></span>`;
-      $('profile-avatar-img').addEventListener('error', () => { avatarWrap.classList.remove('is-popout'); avatarWrap.innerHTML = '<div class="avatar-fallback">YQ</div>'; });
-    } else if (profile.avatar) {
+    if (profile.avatar) {
       avatarWrap.innerHTML = `<img src="${escapeHTML(profile.avatar)}" alt="${escapeHTML(profile.name)}" id="profile-avatar-img">`;
       $('profile-avatar-img').addEventListener('error', () => { avatarWrap.innerHTML = '<div class="avatar-fallback">YQ</div>'; });
     } else avatarWrap.innerHTML = '<div class="avatar-fallback">YQ</div>';
