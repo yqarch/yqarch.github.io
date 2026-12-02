@@ -5,7 +5,7 @@
     "pageTitle": "Yousef Qarqaz | مهندس معماري — YQ ARCH",
     "pageTitleEn": "Yousef Qarqaz | Architect — YQ ARCH",
     "metaDescription": "الصفحة الرسمية للمهندس المعماري يوسف قرقز — أعمالي المعمارية، برومبتات التصميم المعماري بصيغة .md، وروابط التواصل.",
-    "logo": "./assets/logo-dark.jpg",
+    "logo": "./assets/logo-mark.png",
     "defaultLang": "ar",
     "defaultTab": "prompts",
     "cadPattern": true,
@@ -48,7 +48,7 @@
     {
       "platform": "whatsapp",
       "label": "WhatsApp",
-      "handle": "+962 77 681 0996",
+      "handle": "",
       "url": "https://wa.me/message/KPBYNGTV6HX6E1",
       "visible": true
     },
@@ -63,7 +63,7 @@
   "promptsSection": {
     "title": "Prompt",
     "titleEn": "Prompt",
-    "subtitle": "برومبتات الإنستغرام — اضغط لتحميل ملف .md أو نسخه مباشرة",
+    "subtitle": "برومبتات الإنستغرام — اضغط لتحميل ملف \u200e.md أو نسخه مباشرة",
     "subtitleEn": "Instagram architectural prompts — download the .md file or copy directly",
     "initialVisibleCount": 4,
     "autoNumber": true

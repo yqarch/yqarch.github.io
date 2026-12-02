@@ -146,7 +146,7 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
 
 .topbar-brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; }
 .brand-logo-wrap { width: 40px; height: 36px; border-radius: 9px; overflow: hidden; border: 1px solid var(--border); background: var(--charcoal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 5px; }
 .brand-meta { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
 .brand-wordmark { font-family: var(--font-display); font-size: 0.92rem; font-weight: 600; letter-spacing: 0.14em; color: var(--bone); direction: ltr; }
 .brand-sub { font-family: var(--font-mono); font-size: 0.7rem; color: var(--bone-muted); direction: ltr; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -224,24 +224,29 @@ html[dir="ltr"] .contact-val { text-align: left; }
 .social-grid {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 14px;
-  row-gap: 24px;
-  margin-top: 14px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
 }
-.social-grid > li { min-width: 0; }
-.social-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.social-grid > li { min-width: 0; grid-column: span 2; }
+@media (min-width: 561px) {
+  /* Balance the last row: 2 leftovers share it, 1 leftover fills it */
+  .social-grid > li:nth-child(3n+1):nth-last-child(2),
+  .social-grid > li:nth-child(3n+1):nth-last-child(2) ~ li { grid-column: span 3; }
+  .social-grid > li:nth-child(3n+1):last-child { grid-column: 1 / -1; }
+}
 
 .social-card {
   --glow-rgb: 237, 230, 216;
   --glow-rgb-2: 179, 38, 30;
   position: relative;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 114px;
-  padding: 14px 16px 15px;
-  border-radius: 18px;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 9px 12px;
+  border-radius: 14px;
   background: rgba(26, 26, 28, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -249,7 +254,7 @@ html[dir="ltr"] .contact-val { text-align: left; }
   overflow: visible;
   direction: ltr;
   text-align: left;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
   transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
 }
 
@@ -297,26 +302,25 @@ html[dir="ltr"] .contact-val { text-align: left; }
 .social-card[data-platform="telegram"]  { --glow-rgb: 42, 171, 238; --glow-rgb-2: 28, 138, 204; }
 .social-card[data-platform="pinterest"] { --glow-rgb: 230, 0, 35;   --glow-rgb-2: 179, 38, 30; }
 
-.social-arrow { position: relative; z-index: 2; font-family: var(--font-mono); font-size: 0.92rem; color: rgba(237, 230, 216, 0.72); align-self: flex-start; line-height: 1; transition: transform 0.24s var(--ease), color 0.24s var(--ease); }
+.social-arrow { position: absolute; top: 7px; right: 9px; z-index: 2; font-family: var(--font-mono); font-size: 0.72rem; color: rgba(237, 230, 216, 0.72); align-self: flex-start; line-height: 1; transition: transform 0.24s var(--ease), color 0.24s var(--ease); }
 .social-card:hover .social-arrow { color: #ffffff; transform: translate(3px, -3px); }
 
 .social-icon-3d {
-  position: absolute; top: -17px; right: 10px; width: 82px; height: 82px; z-index: 3; pointer-events: none;
+  position: relative; width: 38px; height: 38px; flex-shrink: 0; z-index: 3; pointer-events: none;
   display: flex; align-items: center; justify-content: center;
-  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(var(--glow-rgb), 0.45));
-  transform: rotate(6deg);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 12px rgba(var(--glow-rgb), 0.4));
+  transform: rotate(-4deg);
   transition: transform 0.34s var(--ease), filter 0.34s var(--ease);
 }
-.social-grid > li:nth-child(even) .social-icon-3d { transform: rotate(-7deg); }
 .social-card:hover .social-icon-3d {
-  transform: translateY(-5px) scale(1.07) rotate(0deg);
-  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 28px rgba(var(--glow-rgb), 0.75));
+  transform: scale(1.08) rotate(0deg);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 18px rgba(var(--glow-rgb), 0.7));
 }
 .social-icon-3d svg { width: 100%; height: 100%; display: block; }
 
-.social-meta { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 2px; padding-right: 76px; min-width: 0; line-height: 1.3; margin-top: auto; }
-.social-label { font-size: 1.05rem; font-weight: 700; color: #ffffff; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.social-handle { font-family: var(--font-mono); font-size: 0.77rem; color: rgba(237, 230, 216, 0.66); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.social-meta { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 1px; padding-right: 10px; min-width: 0; line-height: 1.25; }
+.social-label { font-size: 0.9rem; font-weight: 700; color: #ffffff; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.social-handle { font-family: var(--font-mono); font-size: 0.68rem; color: rgba(237, 230, 216, 0.66); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ==========================================================================
    2-Tab Switcher (Prompt | Works)
@@ -431,6 +435,7 @@ html[dir="ltr"] .contact-val { text-align: left; }
 
 .empty-state { padding: 32px 20px; text-align: center; color: var(--bone-muted); font-size: 0.88rem; border-radius: var(--radius-lg); border: 1px dashed var(--border); background: var(--charcoal-glass); }
 .expand-wrap { margin-top: 12px; display: flex; justify-content: center; }
+.expand-wrap[hidden] { display: none; }
 .expand-btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--charcoal-glass); color: var(--bone-secondary); font-size: 0.86rem; font-weight: 500; transition: all 0.2s var(--ease); }
 .expand-btn:hover { background: var(--surface-elevated); border-color: var(--border-strong); color: var(--bone); }
 .expand-btn .expand-chevron { font-family: var(--font-mono); transition: transform 0.22s var(--ease); }
@@ -665,8 +670,11 @@ html[dir="ltr"] .editor-drawer { transform: translateX(100%); }
   .profile-identity { gap: 15px; }
   .avatar-frame { width: 100px; height: 100px; border-radius: 22px; }
   .contact-strip, .field-row { grid-template-columns: 1fr; }
-  .social-grid { grid-template-columns: 1fr; row-gap: 22px; }
-  .social-icon-3d { width: 76px; height: 76px; top: -14px; right: 12px; }
+  .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .social-grid > li { grid-column: auto; }
+  .social-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .social-card { min-height: 52px; padding: 8px 10px; }
+  .social-icon-3d { width: 32px; height: 32px; }
   .md-file-bar { flex-direction: column; align-items: stretch; }
   .md-actions { width: 100%; }
   .md-actions .btn-red, .md-actions .btn-outline { flex: 1; }
