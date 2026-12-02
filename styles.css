@@ -183,31 +183,6 @@ button { font-family: inherit; color: inherit; background: none; border: none; c
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56);
 }
 .avatar-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-/* Pop-out portrait: background-free cutout that rises above the frame */
-.avatar-frame.is-popout {
-  width: 132px; height: 132px; margin-top: 70px;
-  overflow: visible; background: none; border: 0; box-shadow: none;
-}
-.avatar-frame.is-popout .avatar-backdrop {
-  position: absolute; inset: 0; border-radius: 26px;
-  background:
-    radial-gradient(120% 90% at 50% 100%, rgba(179, 38, 30, 0.55) 0%, rgba(179, 38, 30, 0.14) 48%, transparent 75%),
-    linear-gradient(160deg, #262422 0%, var(--charcoal) 100%);
-  border: 1.5px solid var(--border-strong);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56);
-}
-.avatar-frame.is-popout .avatar-cutout {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 158%;
-  /* clip sides and bottom to the frame, leave the top open */
-  clip-path: inset(0 1.5px 1.5px 1.5px round 0 0 25px 25px);
-}
-.avatar-frame.is-popout .avatar-cutout img {
-  width: 100%; height: 100%; object-fit: cover; object-position: center bottom;
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55));
-  transition: transform 0.4s var(--ease);
-  transform-origin: center bottom;
-}
-.avatar-frame.is-popout:hover .avatar-cutout img { transform: scale(1.04); }
 .avatar-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--bone); background: var(--charcoal); }
 
 .profile-text { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
@@ -694,7 +669,6 @@ html[dir="ltr"] .editor-drawer { transform: translateX(100%); }
   .page-shell { padding: 18px 15px 52px; }
   .profile-identity { gap: 15px; }
   .avatar-frame { width: 100px; height: 100px; border-radius: 22px; }
-  .avatar-frame.is-popout { width: 112px; height: 112px; margin-top: 60px; }
   .contact-strip, .field-row { grid-template-columns: 1fr; }
   .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .social-grid > li { grid-column: auto; }
