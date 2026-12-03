@@ -363,121 +363,213 @@
      ========================================================================== */
 
   const cadEngine = (() => {
+    /* Blueprint background: drafting grid + a floor plan that draws itself, with a CAD crosshair cursor */
     let canvas = null, ctx = null, w = 0, h = 0, dpr = 1, rafId = null, enabled = true;
-    let pointer = { x: -999, y: -999, tx: -999, ty: -999, vx: 0, vy: 0, active: false };
+    let gridLayer = null, strokes = [], snapPts = [], labels = [], t0 = 0, scale = 1;
+    const pointer = { x: -999, y: -999, tx: -999, ty: -999, active: false };
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const TOOLS = ['move', 'rotate', 'trim', 'copy', 'mirror', 'fillet', 'stretch', 'scale', 'array', 'offset', 'explode', 'dimension', 'arc', 'align'];
-    let particles = [];
+    const BONE = '237, 230, 216', RED = '201, 48, 39';
+    const CYCLE = 42000, FADE = 2200;
 
-    function seedParticles() {
-      const cell = 78, cols = Math.max(6, Math.ceil(w / cell) + 1), rows = Math.max(6, Math.ceil(h / cell) + 1);
-      const next = []; let idx = 0;
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-        const angle = Math.random() * Math.PI * 2, speed = 0.045 + Math.random() * 0.095;
-        next.push({
-          tool: TOOLS[(idx + Math.floor(Math.random() * 3)) % TOOLS.length],
-          x: (c + 0.15 + Math.random() * 0.7) * (w / cols), y: (r + 0.15 + Math.random() * 0.7) * (h / rows),
-          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, ix: 0, iy: 0,
-          rot: (Math.random() - 0.5) * 0.8, vrot: (Math.random() - 0.5) * 0.0018, irot: 0, glow: 0,
-          scale: 0.78 + Math.random() * 0.28, phase: Math.random() * Math.PI * 2,
-          wobbleFreq: 0.00035 + Math.random() * 0.00055, wobbleAmp: 0.05 + Math.random() * 0.08
-        });
-        idx++;
+    /* Plan in metres (approx. 18 x 11.5 m villa). x → right, y → down. */
+    const AX = [0, 7.2, 12, 18], AY = [0, 6, 11.5];
+    const PLAN = {
+      outer: [[[0, 0], [12, 0], [12, 2.4], [18, 2.4], [18, 11.5], [0, 11.5], [0, 0]]],
+      inner: [
+        [[7.2, 0], [7.2, 4.6]], [[7.2, 5.6], [7.2, 6]],
+        [[0, 6], [4.2, 6]], [[5.2, 6], [12, 6]],
+        [[12, 2.4], [12, 6]], [[12, 6], [12, 7.4]], [[12, 8.4], [12, 11.5]],
+        [[12, 6], [18, 6]], [[15, 6], [15, 11.5]]
+      ],
+      doors: [ // hinge, radius, start angle, end angle (deg)
+        [[7.2, 4.6], 1, 90, 180], [[4.2, 6], 1, 0, 90], [[12, 7.4], 1, 90, 180], [[5.6, 11.5], 1.1, 270, 360]
+      ],
+      windows: [[[1.4, 0], [5.4, 0]], [[8.6, 0], [11, 0]], [[0, 2], [0, 4.4]], [[0, 7.6], [0, 10]], [[18, 3.6], [18, 5.2]], [[18, 7.4], [18, 10]], [[13.4, 2.4], [16.6, 2.4]], [[8, 11.5], [10.8, 11.5]]],
+      stairs: { x: 12.6, y: 6.6, w: 2, h: 4.4, n: 12 },
+      furniture: [
+        [[1.2, 1.4], [5.6, 1.4], [5.6, 2.4], [1.2, 2.4], [1.2, 1.4]],
+        [[2, 3.4], [4.8, 3.4], [4.8, 4.8], [2, 4.8], [2, 3.4]],
+        [[8.2, 7.4], [10.8, 7.4], [10.8, 10.4], [8.2, 10.4], [8.2, 7.4]],
+        [[1, 7], [3.2, 7], [3.2, 9.2], [1, 9.2], [1, 7]],
+        [[15.8, 7], [17.4, 7], [17.4, 8.8], [15.8, 8.8], [15.8, 7]]
+      ]
+    };
+
+    function arcPts(c, r, a0, a1, n = 18) {
+      const out = []; for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; out.push([c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r]); } return out;
+    }
+
+    function layout() {
+      const portrait = h > w * 1.15;
+      const pw = 18, ph = 11.5, side = 3.8, top = 3.8, bot = 2.6; // metres of room for axes, dimensions, title
+      const vw = portrait ? h : w, vh = portrait ? w : h;
+      scale = Math.min((vw * 0.95) / (pw + side * 2), (vh * 0.98) / (ph + top + bot));
+      const ox = (vw - pw * scale) / 2, oy = (vh - (ph + top + bot) * scale) / 2 + top * scale;
+      // map plan metres -> screen; in portrait the drawing is turned 90° so it fills the tall screen
+      const M = portrait
+        ? ([x, y]) => [w - (oy + y * scale), ox + x * scale]
+        : ([x, y]) => [ox + x * scale, oy + y * scale];
+      const S = [], P = [], L = [];
+      const add = (pts, kind, at, dur) => {
+        const sp = pts.map(M); let len = 0; for (let i = 1; i < sp.length; i++) len += Math.hypot(sp[i][0] - sp[i - 1][0], sp[i][1] - sp[i - 1][1]);
+        S.push({ pts: sp, kind, at, dur, len });
+      };
+      let t = 300;
+      // 1. axes (dashed red) + bubbles
+      const ext = 2.6;
+      AX.forEach((x, i) => { add([[x, -ext], [x, 11.5 + 1.2]], 'axis', t + i * 160, 1400); P.push({ p: M([x, -ext - 0.55]), r: 0.55 * scale, txt: 'ABCD'[i], at: t + 900 + i * 160 }); });
+      AY.forEach((y, i) => { add([[-ext, y], [18 + 1.2, y]], 'axis', t + 500 + i * 160, 1400); P.push({ p: M([-ext - 0.55, y]), r: 0.55 * scale, txt: String(i + 1), at: t + 1400 + i * 160 }); });
+      t += 2400;
+      // 2. outer walls, then inner walls
+      PLAN.outer.forEach((pts) => { add(pts, 'wall', t, 5200); }); t += 4800;
+      PLAN.inner.forEach((pts, i) => add(pts, 'inner', t + i * 260, 700)); t += PLAN.inner.length * 260 + 600;
+      // 3. openings
+      PLAN.windows.forEach((seg, i) => { const [a, b] = seg, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), nx = -dy / l * 0.12, ny = dx / l * 0.12;
+        add([[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny]], 'window', t + i * 140, 500); add([[a[0] - nx, a[1] - ny], [b[0] - nx, b[1] - ny]], 'window', t + i * 140 + 80, 500); });
+      t += PLAN.windows.length * 140 + 300;
+      PLAN.doors.forEach(([c, r, a0, a1], i) => { const a = a0 * Math.PI / 180; add([c, [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r]], 'door', t + i * 220, 300); add(arcPts(c, r, a0, a1), 'doorArc', t + i * 220 + 200, 600); });
+      t += PLAN.doors.length * 220 + 500;
+      const st = PLAN.stairs; add([[st.x, st.y], [st.x + st.w, st.y], [st.x + st.w, st.y + st.h], [st.x, st.y + st.h], [st.x, st.y]], 'detail', t, 800);
+      for (let i = 1; i < st.n; i++) { const y = st.y + st.h * i / st.n; add([[st.x, y], [st.x + st.w, y]], 'detail', t + 500 + i * 60, 220); }
+      add([[st.x + st.w / 2, st.y + st.h - 0.3], [st.x + st.w / 2, st.y + 0.5]], 'accent', t + 1300, 600);
+      t += 1900;
+      PLAN.furniture.forEach((pts, i) => add(pts, 'detail', t + i * 200, 900)); t += 1400;
+      // 4. dimension chains (top + left) with ticks and values
+      const dTop = -1.5, dLeft = -1.5;
+      add([[0, dTop], [18, dTop]], 'dim', t, 1200);
+      AX.forEach((x, i) => { add([[x - 0.22, dTop + 0.22], [x + 0.22, dTop - 0.22]], 'dimTick', t + 300 + i * 120, 200); add([[x, dTop - 0.5], [x, -0.3]], 'dim', t + 300 + i * 120, 300); });
+      for (let i = 1; i < AX.length; i++) L.push({ p: M([(AX[i - 1] + AX[i]) / 2, dTop - 0.35]), txt: (AX[i] - AX[i - 1]).toFixed(2), at: t + 900 + i * 150, rot: portrait ? Math.PI / 2 : 0 });
+      add([[dLeft, 0], [dLeft, 11.5]], 'dim', t + 600, 1200);
+      AY.forEach((y, i) => { add([[dLeft - 0.22, y + 0.22], [dLeft + 0.22, y - 0.22]], 'dimTick', t + 900 + i * 120, 200); add([[dLeft - 0.5, y], [-0.3, y]], 'dim', t + 900 + i * 120, 300); });
+      for (let i = 1; i < AY.length; i++) L.push({ p: M([dLeft - 0.35, (AY[i - 1] + AY[i]) / 2]), txt: (AY[i] - AY[i - 1]).toFixed(2), at: t + 1500 + i * 150, rot: portrait ? 0 : -Math.PI / 2 });
+      t += 2200;
+      // title block
+      L.push({ p: M([18, 11.5 + 2.2]), txt: 'GROUND FLOOR PLAN  ·  1:100  ·  YQ ARCH', at: t, align: 'right', rot: portrait ? Math.PI / 2 : 0, title: true });
+      strokes = S; snapPts = P.map((b) => b.p);
+      S.forEach((s) => { if (s.kind === 'wall' || s.kind === 'inner') s.pts.forEach((p) => snapPts.push(p)); });
+      labels = [...L.map((l) => ({ ...l, type: 'label' })), ...P.map((b) => ({ ...b, type: 'bubble' }))];
+    }
+
+    function buildGrid() {
+      gridLayer = document.createElement('canvas');
+      gridLayer.width = Math.round(w * dpr); gridLayer.height = Math.round(h * dpr);
+      const g = gridLayer.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const minor = Math.max(14, Math.round(scale * 0.6)), major = minor * 5;
+      const cx = w / 2, cy = h / 2;
+      g.lineWidth = 1;
+      for (const [step, a] of [[minor, 0.028], [major, 0.06]]) {
+        g.strokeStyle = `rgba(${BONE}, ${a})`; g.beginPath();
+        for (let x = cx % step; x < w; x += step) { g.moveTo(Math.round(x) + 0.5, 0); g.lineTo(Math.round(x) + 0.5, h); }
+        for (let y = cy % step; y < h; y += step) { g.moveTo(0, Math.round(y) + 0.5); g.lineTo(w, Math.round(y) + 0.5); }
+        g.stroke();
       }
-      particles = next;
+      // small cross marks on major intersections
+      g.strokeStyle = `rgba(${BONE}, 0.09)`; g.beginPath();
+      for (let x = cx % major; x < w; x += major) for (let y = cy % major; y < h; y += major) { g.moveTo(x - 3, y); g.lineTo(x + 3, y); g.moveTo(x, y - 3); g.lineTo(x, y + 3); }
+      g.stroke();
     }
 
     function resize() {
       if (!canvas) return;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const pw = w, ph = h;
-      w = window.innerWidth; h = window.innerHeight;
+      const nw = window.innerWidth, nh = window.innerHeight;
+      if (nw === w && Math.abs(nh - h) < 120 && strokes.length) return; // ignore mobile URL-bar jitter
+      w = nw; h = nh;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       canvas.style.width = `${w}px`; canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (particles.length === 0 || Math.abs(w - pw) > 120 || Math.abs(h - ph) > 120) seedParticles();
+      layout(); buildGrid();
+      if (!rafId) drawFrame(performance.now());
     }
 
-    function drawCadTool(name, boneAlpha, redAlpha, glowAmt) {
-      const bone = `rgba(237, 230, 216, ${Math.min(1, boneAlpha).toFixed(3)})`;
-      const boneSoft = `rgba(237, 230, 216, ${Math.min(1, boneAlpha * 0.58).toFixed(3)})`;
-      const activeRed = glowAmt > 0.25 ? `rgba(224, 62, 52, ${Math.min(1, redAlpha).toFixed(3)})` : `rgba(179, 38, 30, ${Math.min(1, redAlpha).toFixed(3)})`;
-      ctx.lineWidth = 1.15 + glowAmt * 0.35; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.strokeStyle = bone; ctx.fillStyle = bone;
-      if (glowAmt > 0.06) { ctx.shadowColor = `rgba(237, 230, 216, ${(glowAmt * 0.55).toFixed(3)})`; ctx.shadowBlur = glowAmt * 11; }
-      const setRed = () => { if (glowAmt > 0.06) ctx.shadowColor = `rgba(201, 48, 39, ${(glowAmt * 0.85).toFixed(3)})`; ctx.strokeStyle = activeRed; ctx.fillStyle = activeRed; };
+    const STYLE = {
+      axis: { c: RED, a: 0.2, lw: 0.9, dash: [10, 4, 2, 4] },
+      wall: { c: BONE, a: 0.2, lw: 2.6 },
+      inner: { c: BONE, a: 0.16, lw: 1.6 },
+      window: { c: BONE, a: 0.15, lw: 0.9 },
+      door: { c: BONE, a: 0.15, lw: 1 },
+      doorArc: { c: BONE, a: 0.11, lw: 0.8, dash: [3, 3] },
+      detail: { c: BONE, a: 0.085, lw: 0.8 },
+      accent: { c: RED, a: 0.32, lw: 1 },
+      dim: { c: BONE, a: 0.12, lw: 0.7 },
+      dimTick: { c: RED, a: 0.4, lw: 1.1 }
+    };
 
-      switch (name) {
-        case 'move': ctx.beginPath(); ctx.moveTo(0,-3.5); ctx.lineTo(0,-8.5); ctx.moveTo(0,3.5); ctx.lineTo(0,8.5); ctx.moveTo(-3.5,0); ctx.lineTo(-8.5,0); ctx.moveTo(3.5,0); ctx.lineTo(8.5,0); ctx.moveTo(-2.2,-6.2); ctx.lineTo(0,-8.7); ctx.lineTo(2.2,-6.2); ctx.moveTo(-2.2,6.2); ctx.lineTo(0,8.7); ctx.lineTo(2.2,6.2); ctx.moveTo(-6.2,-2.2); ctx.lineTo(-8.7,0); ctx.lineTo(-6.2,2.2); ctx.moveTo(6.2,-2.2); ctx.lineTo(8.7,0); ctx.lineTo(6.2,2.2); ctx.stroke(); setRed(); ctx.strokeRect(-2,-2,4,4); break;
-        case 'rotate': ctx.beginPath(); ctx.arc(0,0.5,7.2,-Math.PI*0.45,Math.PI*1.28); ctx.stroke(); setRed(); ctx.beginPath(); ctx.moveTo(-1.2,-9.2); ctx.lineTo(1.8,-6.7); ctx.lineTo(-1.6,-4.4); ctx.stroke(); break;
-        case 'trim': ctx.beginPath(); ctx.moveTo(-9,0); ctx.lineTo(-0.8,0); ctx.stroke(); ctx.save(); ctx.setLineDash([2.2,2.2]); ctx.strokeStyle = boneSoft; ctx.beginPath(); ctx.moveTo(1.6,0); ctx.lineTo(9,0); ctx.stroke(); ctx.restore(); setRed(); ctx.beginPath(); ctx.moveTo(-3.2,7.8); ctx.lineTo(3.2,-7.8); ctx.stroke(); break;
-        case 'copy': ctx.beginPath(); ctx.arc(-5,-4.8,3.3,0,Math.PI*2); ctx.stroke(); ctx.strokeStyle = boneSoft; ctx.beginPath(); ctx.arc(4.8,4.6,3.2,0,Math.PI*2); ctx.stroke(); ctx.strokeStyle = bone; ctx.beginPath(); ctx.arc(2.1,3.2,3.2,0,Math.PI*2); ctx.stroke(); setRed(); ctx.beginPath(); ctx.moveTo(-0.3,-5.5); ctx.quadraticCurveTo(5.8,-5.5,5.5,-0.5); ctx.moveTo(3.8,-2.3); ctx.lineTo(5.5,-0.2); ctx.lineTo(7.2,-2.3); ctx.stroke(); break;
-        case 'mirror': ctx.beginPath(); ctx.moveTo(-2.5,-7.2); ctx.lineTo(-8.2,7.2); ctx.lineTo(-2.5,7.2); ctx.closePath(); ctx.stroke(); ctx.strokeStyle = boneSoft; ctx.beginPath(); ctx.moveTo(2.5,-7.2); ctx.lineTo(8.2,7.2); ctx.lineTo(2.5,7.2); ctx.closePath(); ctx.stroke(); setRed(); ctx.beginPath(); ctx.moveTo(0,-8.8); ctx.lineTo(0,8.8); ctx.stroke(); break;
-        case 'fillet': ctx.beginPath(); ctx.moveTo(-7.5,7.5); ctx.lineTo(7.5,7.5); ctx.lineTo(7.5,-7.5); ctx.stroke(); setRed(); ctx.beginPath(); ctx.moveTo(-7.5,1.5); ctx.arc(1.5,1.5,9,Math.PI,Math.PI*1.5); ctx.stroke(); break;
-        case 'stretch': ctx.beginPath(); ctx.moveTo(-7.5,-7); ctx.lineTo(-1,-7); ctx.lineTo(-1,7); ctx.lineTo(-7.5,7); ctx.closePath(); ctx.stroke(); ctx.strokeStyle = boneSoft; ctx.beginPath(); ctx.moveTo(-1,-7); ctx.lineTo(3.2,-7); ctx.lineTo(8.2,7); ctx.lineTo(-1,7); ctx.stroke(); setRed(); ctx.beginPath(); ctx.moveTo(-4.5,2.5); ctx.lineTo(3.5,2.5); ctx.moveTo(1.2,0.4); ctx.lineTo(3.8,2.5); ctx.lineTo(1.2,4.6); ctx.stroke(); break;
-        case 'scale': ctx.strokeStyle = boneSoft; ctx.strokeRect(-7.5,-7.5,15,15); ctx.strokeStyle = bone; ctx.strokeRect(-7.5,0.5,7,7); setRed(); ctx.beginPath(); ctx.moveTo(0.8,-0.8); ctx.lineTo(5.6,-5.6); ctx.moveTo(2.8,-5.6); ctx.lineTo(5.6,-5.6); ctx.lineTo(5.6,-2.8); ctx.stroke(); break;
-        case 'array': ctx.strokeRect(1.5,-7.5,6,6); ctx.strokeRect(-7.5,1.5,6,6); ctx.strokeRect(1.5,1.5,6,6); setRed(); ctx.strokeRect(-7.5,-7.5,6,6); break;
-        case 'offset': ctx.beginPath(); ctx.moveTo(8,-2); ctx.lineTo(2.5,-2); ctx.lineTo(2.5,-5.2); ctx.arc(0,-5.2,2.5,0,Math.PI,true); ctx.lineTo(-2.5,-2); ctx.lineTo(-5.2,-2); ctx.arc(-5.2,1.2,3.2,-Math.PI/2,Math.PI/2,true); ctx.lineTo(8,4.4); ctx.stroke(); setRed(); ctx.beginPath(); ctx.moveTo(8,-4.6); ctx.lineTo(4.8,-4.6); ctx.arc(0,-5.2,4.8,0,Math.PI,true); ctx.lineTo(-5.2,-4.6); ctx.arc(-5.2,1.2,5.8,-Math.PI/2,Math.PI/2,true); ctx.lineTo(8,7); ctx.stroke(); break;
-        case 'explode': ctx.strokeRect(-6.5,-2.5,8.5,8.5); ctx.strokeStyle = boneSoft; ctx.beginPath(); ctx.moveTo(-2,-7); ctx.lineTo(6.5,-7); ctx.lineTo(6.5,1.5); ctx.stroke(); setRed(); ctx.beginPath(); ctx.moveTo(-6.5,-2.5); ctx.lineTo(-2.5,-6.5); ctx.moveTo(2,-2.5); ctx.lineTo(6,-6.5); ctx.moveTo(2,6); ctx.lineTo(6,2); ctx.stroke(); break;
-        case 'dimension': ctx.beginPath(); ctx.moveTo(-7.5,-7.5); ctx.lineTo(-7.5,7.5); ctx.moveTo(7.5,-7.5); ctx.lineTo(7.5,7.5); ctx.stroke(); setRed(); ctx.beginPath(); ctx.moveTo(-6.8,-2); ctx.lineTo(6.8,-2); ctx.moveTo(-4.4,-4.1); ctx.lineTo(-6.8,-2); ctx.lineTo(-4.4,0.1); ctx.moveTo(4.4,-4.1); ctx.lineTo(6.8,-2); ctx.lineTo(4.4,0.1); ctx.stroke(); break;
-        case 'arc': ctx.beginPath(); ctx.arc(5,6,13,Math.PI*1.05,Math.PI*1.55); ctx.stroke(); setRed(); [Math.PI*1.05,Math.PI*1.3,Math.PI*1.55].forEach((a)=>{ ctx.beginPath(); ctx.arc(5+Math.cos(a)*13,6+Math.sin(a)*13,1.6,0,Math.PI*2); ctx.fill(); }); break;
-        case 'align': ctx.strokeRect(-5.5,-7.2,6.5,5.2); ctx.strokeStyle = boneSoft; ctx.strokeRect(-5.5,1.2,13,6); setRed(); ctx.beginPath(); ctx.moveTo(-7.5,-8.5); ctx.lineTo(-7.5,8.5); ctx.stroke(); break;
+    function strokePartial(s, k) {
+      const st = STYLE[s.kind];
+      ctx.strokeStyle = `rgba(${st.c}, ${(st.a * k.alpha).toFixed(3)})`;
+      ctx.lineWidth = st.lw; ctx.lineCap = s.kind === 'wall' ? 'square' : 'round'; ctx.lineJoin = 'miter';
+      let remaining = s.len * k.p;
+      ctx.beginPath(); ctx.moveTo(s.pts[0][0], s.pts[0][1]);
+      for (let i = 1; i < s.pts.length && remaining > 0; i++) {
+        const [x0, y0] = s.pts[i - 1], [x1, y1] = s.pts[i], seg = Math.hypot(x1 - x0, y1 - y0);
+        if (seg <= remaining) { ctx.lineTo(x1, y1); remaining -= seg; }
+        else { const f = remaining / seg; ctx.lineTo(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f); remaining = 0; }
       }
+      ctx.setLineDash(st.dash || []); ctx.stroke(); ctx.setLineDash([]);
     }
+
+    const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
     function drawFrame(time) {
       if (!ctx) return;
       ctx.clearRect(0, 0, w, h);
       if (!enabled) return;
-      if (pointer.active && !reducedMotion) {
-        const nx = pointer.x + (pointer.tx - pointer.x) * 0.22, ny = pointer.y + (pointer.ty - pointer.y) * 0.22;
-        pointer.vx = nx - pointer.x; pointer.vy = ny - pointer.y; pointer.x = nx; pointer.y = ny;
-      } else { pointer.vx *= 0.85; pointer.vy *= 0.85; }
-      const pad = 26, interactRadius = 185, snappedNear = [];
-      for (const p of particles) {
-        let targetGlow = 0;
-        if (!reducedMotion) {
-          if (pointer.active) {
-            const dx = p.x - pointer.x, dy = p.y - pointer.y, dist = Math.hypot(dx, dy);
-            if (dist < interactRadius) {
-              const falloff = 1 - dist / interactRadius, strength = falloff * falloff;
-              targetGlow = falloff;
-              const push = dist > 1 ? (0.28 * strength) / dist : 0;
-              p.ix += pointer.vx * 0.075 * strength + dx * push; p.iy += pointer.vy * 0.075 * strength + dy * push;
-              p.irot += (pointer.vx * 0.00055 - pointer.vy * 0.00035) * strength;
-              if (dist < 135) snappedNear.push({ x: p.x, y: p.y, dist, falloff });
-            }
-          }
-          p.ix *= 0.92; p.iy *= 0.92; p.irot *= 0.93;
-          p.glow += (targetGlow - p.glow) * (targetGlow > p.glow ? 0.22 : 0.055);
-          const sway = Math.sin(time * p.wobbleFreq + p.phase) * p.wobbleAmp;
-          p.x += p.vx - p.vy * sway + p.ix; p.y += p.vy + p.vx * sway + p.iy; p.rot += p.vrot + p.irot;
-          if (p.x < -pad) p.x = w + pad; else if (p.x > w + pad) p.x = -pad;
-          if (p.y < -pad) p.y = h + pad; else if (p.y > h + pad) p.y = -pad;
-        }
-        const wave = reducedMotion ? 0 : Math.sin(time * 0.0012 + p.phase) * 0.02, g = p.glow;
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(p.scale + g * 0.24, p.scale + g * 0.24);
-        drawCadTool(p.tool, 0.12 + wave + g * 0.56, 0.27 + wave * 1.4 + g * 0.68, g); ctx.restore();
+      if (gridLayer) ctx.drawImage(gridLayer, 0, 0, w, h);
+      if (!t0) t0 = time;
+      const local = reducedMotion ? CYCLE / 2 : (time - t0) % CYCLE;
+      const fade = local > CYCLE - FADE ? (CYCLE - local) / FADE : 1;
+      // strokes
+      for (const s of strokes) {
+        const p = ease((local - s.at) / s.dur); if (p <= 0) continue;
+        strokePartial(s, { p, alpha: fade });
       }
-      if (pointer.active && !reducedMotion) {
-        if (snappedNear.length > 0) {
-          snappedNear.sort((a, b) => a.dist - b.dist);
-          ctx.save(); ctx.setLineDash([3, 4]); ctx.lineWidth = 0.9;
-          for (const node of snappedNear.slice(0, 2)) {
-            ctx.strokeStyle = `rgba(179, 38, 30, ${(node.falloff * 0.34).toFixed(3)})`;
-            ctx.beginPath(); ctx.moveTo(pointer.x, pointer.y); ctx.lineTo(node.x, node.y); ctx.stroke();
-          }
-          ctx.restore();
+      // pen tip on the stroke currently being drawn
+      if (!reducedMotion) {
+        const active = strokes.filter((s) => local > s.at && local < s.at + s.dur && (s.kind === 'wall' || s.kind === 'inner'));
+        for (const s of active) {
+          let remaining = s.len * ease((local - s.at) / s.dur), pt = s.pts[0];
+          for (let i = 1; i < s.pts.length; i++) { const [x0, y0] = s.pts[i - 1], [x1, y1] = s.pts[i], seg = Math.hypot(x1 - x0, y1 - y0); if (seg >= remaining) { const f = remaining / seg; pt = [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f]; break; } remaining -= seg; pt = s.pts[i]; }
+          ctx.fillStyle = `rgba(${RED}, 0.85)`; ctx.shadowColor = `rgba(${RED}, 0.9)`; ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.arc(pt[0], pt[1], 2.2, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
         }
+      }
+      // labels + axis bubbles
+      const fs = Math.max(9, Math.min(12, scale * 0.42));
+      ctx.textBaseline = 'middle';
+      for (const l of labels) {
+        const a = ease((local - l.at) / 600) * fade; if (a <= 0) continue;
+        if (l.type === 'bubble') {
+          ctx.strokeStyle = `rgba(${RED}, ${(0.45 * a).toFixed(3)})`; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(l.p[0], l.p[1], l.r, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = `rgba(${BONE}, ${(0.32 * a).toFixed(3)})`; ctx.font = `500 ${fs}px 'IBM Plex Mono', monospace`; ctx.textAlign = 'center';
+          ctx.fillText(l.txt, l.p[0], l.p[1] + 0.5);
+        } else {
+          ctx.save(); ctx.translate(l.p[0], l.p[1]); ctx.rotate(l.rot || 0);
+          ctx.fillStyle = `rgba(${BONE}, ${((l.title ? 0.22 : 0.26) * a).toFixed(3)})`;
+          ctx.font = `${l.title ? 500 : 400} ${l.title ? fs * 0.95 : fs}px 'IBM Plex Mono', monospace`;
+          ctx.textAlign = l.align || 'center'; ctx.fillText(l.txt, 0, 0); ctx.restore();
+        }
+      }
+      // CAD crosshair cursor with snap to plan points
+      if (pointer.active && !reducedMotion) {
+        pointer.x += (pointer.tx - pointer.x) * 0.3; pointer.y += (pointer.ty - pointer.y) * 0.3;
+        const px = pointer.x, py = pointer.y;
         ctx.save();
-        ctx.strokeStyle = 'rgba(237, 230, 216, 0.055)'; ctx.lineWidth = 1; ctx.setLineDash([4, 6]);
-        ctx.beginPath(); ctx.moveTo(pointer.x, 0); ctx.lineTo(pointer.x, h); ctx.moveTo(0, pointer.y); ctx.lineTo(w, pointer.y); ctx.stroke();
-        ctx.setLineDash([]); ctx.strokeStyle = 'rgba(224, 62, 52, 0.5)'; ctx.strokeRect(pointer.x - 4.5, pointer.y - 4.5, 9, 9);
+        ctx.strokeStyle = `rgba(${BONE}, 0.07)`; ctx.lineWidth = 1; ctx.setLineDash([4, 6]);
+        ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
+        ctx.setLineDash([]); ctx.strokeStyle = `rgba(${RED}, 0.55)`; ctx.strokeRect(px - 4.5, py - 4.5, 9, 9);
+        let best = null, bd = 42;
+        for (const p of snapPts) { const d = Math.hypot(p[0] - px, p[1] - py); if (d < bd) { bd = d; best = p; } }
+        if (best && fade > 0.5) {
+          ctx.strokeStyle = `rgba(${RED}, 0.75)`; ctx.lineWidth = 1.2; ctx.strokeRect(best[0] - 5.5, best[1] - 5.5, 11, 11);
+          ctx.setLineDash([2, 3]); ctx.strokeStyle = `rgba(${RED}, 0.35)`; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(best[0], best[1]); ctx.stroke();
+        }
         ctx.restore();
       }
     }
 
-    function loop(time) { drawFrame(time); if (!reducedMotion && enabled) rafId = requestAnimationFrame(loop); }
+    function loop(time) { drawFrame(time); if (!reducedMotion && enabled) rafId = requestAnimationFrame(loop); else rafId = null; }
     function setEnabled(flag) {
       enabled = Boolean(flag);
       const hud = $('cad-hud'); if (hud) hud.hidden = !enabled;
@@ -493,10 +585,11 @@
         pointer.tx = ev.clientX; pointer.ty = ev.clientY;
         if (!pointer.active) { pointer.x = ev.clientX; pointer.y = ev.clientY; pointer.active = true; }
         const coords = $('cad-coords');
-        if (coords) coords.textContent = `X:${(ev.clientX * 0.05).toFixed(2).padStart(6, '0')}  Y:${((h - ev.clientY) * 0.05).toFixed(2).padStart(6, '0')}  1:50`;
+        if (coords) coords.textContent = `X:${(ev.clientX * 0.05).toFixed(2).padStart(6, '0')}  Y:${((h - ev.clientY) * 0.05).toFixed(2).padStart(6, '0')}  1:100`;
       });
-      window.addEventListener('pointerleave', () => { pointer.active = false; });
+      document.addEventListener('pointerleave', () => { pointer.active = false; });
       window.addEventListener('pointercancel', () => { pointer.active = false; });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && enabled && !reducedMotion && !rafId) rafId = requestAnimationFrame(loop); });
       setEnabled(flag);
     }
     return { start, setEnabled };
